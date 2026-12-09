@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "ff9a2198a1742aba01a49871b1e319562ebcabe5",
+  "build": "passed",
+  "unitTests": 8,
+  "browser": "passed",
+  "testURL": "http://127.0.0.1:4183/cards/",
+  "mobile": "Playwright Chromium touch emulation",
+  "viewportWidths": [
+    320,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "checks": [
+    "拖动松手回位、连续撕口、出卡接续、单方向翻面、键盘操作、20 张本地头像与战队主题、横幅场馆与 28% 人物比例、20 张 768×1024 PNG 和两张 1080×1920 海报实际下载",
+    "9 套冠军阵容、选手生涯、6 项成就、19 个市场条目、固定掉率、限领与过期、FMVP 卡池、基础十连、历史与存档迁移流程",
+    "同源两个标签页同时开包，15 张记录与五个批次均保留",
+    "两个标签页争抢最后一个主题配额，最多记录两次领取",
+    "390/430px 触屏拖包身观察正反面不抽卡，划封口才拆包；支持卡牌深链接、触屏偏光、纯净截图与恢复控件",
+    "初始悬浮与星光、卡包180度翻转、底部导航、重复开包完整入场和撕包",
+    "翻牌进度、十连结果、存档、图鉴筛选和滚动位置在全屏卡牌展示返回后保留",
+    "320/390/430/768/1440px 主页面无横向溢出，底部导航不挡开包操作，长文字和滚动详情可关闭，系统减少动画和手动完整动画均生效",
+    "现有 Portal 与 2K、Guessing、Link 入口本地 HTTP 200，游戏运行零外部请求、控制台及网络错误"
+  ],
+  "originPage": [
+    {
+      "route": "/",
+      "status": 200,
+      "title": "KPL GAME · 非官方粉丝自制小游戏"
+    },
+    {
+      "route": "/kpl2k/",
+      "status": 200,
+      "title": "KPL 2K · 平行时空战队经理"
+    },
+    {
+      "route": "/guessing/",
+      "status": 200,
+      "title": "KPL Guessing"
+    },
+    {
+      "route": "/link/",
+      "status": 200,
+      "title": "KPL Link · 最短队友链"
+    }
+  ],
+  "issues": [],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+}
