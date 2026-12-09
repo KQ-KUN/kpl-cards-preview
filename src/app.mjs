@@ -11,8 +11,8 @@ const dialog = document.querySelector('dialog');
 const announcer = document.querySelector('#announce');
 const toast = document.querySelector('#toast');
 const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const paths = ['open', 'album', 'market', 'history'];
-const getPage = () => paths.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'open';
+const paths = ['open', 'album', 'market'];
+const getPage = () => location.hash === '#history' ? 'album' : paths.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'open';
 const showcaseId = () => location.hash.match(/^#card\/([a-z0-9-]+)$/)?.[1];
 const json = async file => {
   const response = await fetch(new URL('../data/' + file + '.json', import.meta.url));
@@ -54,6 +54,8 @@ function start(catalog) {
   let stats = tally(save, catalog);
   let page = catalog.cards.has(showcaseId()) ? 'album' : getPage();
   let phase = 'idle';
+  let preparedCount = 1;
+  let freshPack = false;
   let busy = false;
   let externalChange = false;
   let receipt = null;
@@ -65,13 +67,14 @@ function start(catalog) {
   let marketSection = '上架';
   let marketTimer;
   let market;
-  let albumSection = '卡牌';
+  let albumSection = location.hash === '#history' ? '抽卡记录' : '卡牌';
   let album = { owned: 'all', rarity: 'all', team: 'all' };
   let drag = null;
   let tearFrame = 0;
   let tearProgress = 0;
   let suppressPacketClick = false;
   let touchFlip = null;
+  let suppressFlipClick = false;
   let packTurned = false;
   let packAngle = 0;
   const stock = id => id === 'base' ? Infinity : market.stock.get(id) ?? 0;
@@ -132,33 +135,35 @@ function start(catalog) {
   }
 
   function home() {
-    const pack = phase === 'arriving' ? selected() : openingPack();
+    const pack = openingPack();
     const theme = packTheme(catalog, pack);
     const common = `style="--stage:${esc(theme.theme)};--stage-ink:${esc(theme.color)};--pack-turn:${packAngle}deg"`;
     if (phase === 'summary') return resultsPage(pack, common);
     const back = '<span aria-hidden="true">✦</span><b>赛场卡册</b><small>KPL SEASON SERIES</small>';
-    if (['tearing', 'idle', 'arriving'].includes(phase)) {
+    if (phase === 'tearing' || phase === 'idle') {
       const tearing = phase === 'tearing';
-      const arriving = phase === 'arriving';
+      const batchReady = preparedCount === 10 && pack.id === 'base';
       const openingRare = tearing && receipt.results.some(({ card }) => ['SSR', 'UR'].includes(card.rarity));
       return `<section class="opening-layout pack-home" aria-label="${esc(pack.name)}">
           <h1 class="sr-only">赛场卡册</h1>
-          <div class="stage ${tearing ? 'is-tearing' : arriving ? 'is-arriving' : 'is-idle'} ${packTurned && !tearing && !arriving ? 'pack-turned' : ''} ${openingRare ? 'opening-rare' : ''}" ${common}>
+          <div class="stage ${tearing ? 'is-tearing' : 'is-idle'}${freshPack && !tearing ? ' is-fresh' : ''}${packTurned && !tearing ? ' pack-turned' : ''}${openingRare ? ' opening-rare' : ''}" ${common}>
             ${!tearing ? '<div class="pack-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>' : ''}
             ${tearing ? `<div class="emerging-deck${receipt.results.length > 1 ? ' stacked' : ''}" aria-hidden="true"><div class="emerging-card card-back">${back}</div></div>` : ''}
-            <div class="stage-pack">${packArt(catalog, pack, { interactive: !tearing && !arriving && !storageProblem })}
+            <div class="stage-pack">${packArt(catalog, pack, { interactive: !tearing && !storageProblem, amount: tearing ? receipt.results.length : batchReady ? 10 : 1 })}
               ${tearing ? '<span class="rip-trace" aria-hidden="true"></span><span class="foil-flecks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : ''}
             </div>
-            ${!tearing && !arriving ? '<p class="stage-hint">向右划开封口 · 拖动包身旋转</p>' : ''}
+            ${!tearing ? '<p class="stage-hint">向右划开封口 · 拖动包身旋转</p>' : ''}
           </div>
-          <div class="opening-panel ${tearing || arriving ? 'during-tear' : ''}">
+          <div class="opening-panel${tearing ? ' during-tear' : ''}">
             <div class="opening-actions">
               ${storageProblem ? '<p role="alert" class="error">原存档无法读取。可从设置导入备份。</p>' : ''}
-              <button type="button" class="primary" data-action="tear" ${tearing || arriving || storageProblem ? 'disabled' : ''}>开一包</button>
-              ${pack.id === 'base' ? `<button type="button" class="secondary" data-action="ten" ${tearing || arriving || storageProblem ? 'disabled' : ''}>开十包</button>` :
-                stock(pack.id) >= 2 ? `<button type="button" class="secondary" data-action="both" ${tearing || arriving || storageProblem ? 'disabled' : ''}>开两包</button>` : ''}
+              ${batchReady ? `<button type="button" class="primary" data-action="ten" ${tearing || storageProblem ? 'disabled' : ''}>撕开十包</button>
+                <button type="button" class="secondary" data-action="single" ${tearing || storageProblem ? 'disabled' : ''}>开一包</button>` : `
+                <button type="button" class="primary" data-action="single" ${tearing || storageProblem ? 'disabled' : ''}>开一包</button>
+                ${pack.id === 'base' ? `<button type="button" class="secondary" data-action="ten" ${tearing || storageProblem ? 'disabled' : ''}>开十包</button>` :
+                  stock(pack.id) >= 2 ? `<button type="button" class="secondary" data-action="both" ${tearing || storageProblem ? 'disabled' : ''}>开两包</button>` : ''}`}
             </div>
-            <div class="pack-links"><button type="button" class="text-button rotate-pack" data-action="rotate-pack" aria-pressed="${packTurned}" ${tearing || arriving ? 'disabled' : ''}>旋转卡包</button><a href="#market">更换卡包</a><button type="button" class="text-button" data-action="odds">抽卡概率</button>${!tearing && pack.id !== 'base' ? `<span>余 ${stock(pack.id)} 包</span>` : ''}</div>
+            <div class="pack-links"><button type="button" class="text-button rotate-pack" data-action="rotate-pack" aria-pressed="${packTurned}" ${tearing ? 'disabled' : ''}>旋转卡包</button><button type="button" class="text-button" data-action="odds">抽卡概率</button>${!tearing && pack.id !== 'base' ? `<span>余 ${stock(pack.id)} 包</span>` : ''}</div>
           </div>
         </section>`;
     }
@@ -176,17 +181,15 @@ function start(catalog) {
         <div class="stage reveal-stage ${phase === 'revealing' ? 'is-revealing' : ''} ${rare ? 'rare-reveal' : ''}" data-reveal-tier="${esc(result.card.rarity)}" ${common}>
           ${rare && phase === 'revealing' ? '<div class="rarity-effect" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' : ''}
           <div class="reveal-card">${card}</div>
-          ${revealed ? '' : '<p class="stage-hint">点击卡片翻面</p>'}
         </div>
         <div class="opening-panel">
           ${multiple ? `<p class="pack-progress">${index + 1} / ${receipt.results.length}</p>` : ''}
           <div class="opening-actions">
             ${!revealed ? '<button type="button" class="primary" data-action="flip">翻开卡片 <span aria-hidden="true">↗</span></button>' :
               multiple ? `<button type="button" class="primary" data-action="next"${frozen}>${index + 1 < receipt.results.length ? '下一张' : '查看本次结果'} <span aria-hidden="true">→</span></button>` :
-                `<button type="button" class="primary" data-action="tear"${frozen}>${selected().id === pack.id ? '再开一包' : '开基础包'} <span aria-hidden="true">↗</span></button><a class="secondary button-link" href="#album">查看图鉴</a>`}
+                `<button type="button" class="primary" data-action="prepare-one"${frozen}>再开一包 <span aria-hidden="true">↗</span></button>`}
             ${multiple ? `<button type="button" class="secondary" data-action="skip"${frozen}>全部翻开</button>` : ''}
           </div>
-          <button type="button" class="text-button" data-action="reset"${frozen}>返回卡包</button>
         </div>
       </section>`;
   }
@@ -197,8 +200,7 @@ function start(catalog) {
     return `${heading(pack.id === 'base' ? '十连结果' : '本次开包', `<span>${esc(pack.name)} · ${newCount} 张新卡</span>`)}
       <div class="result-controls" ${common}>
         <p>${counts.flatMap((count, i) => count ? [`<span>${catalog.rules.tiers[i]} ×${count}</span>`] : []).join('')}</p>
-        <div><button type="button" class="secondary" data-action="reset">返回卡包</button>
-        ${pack.id === 'base' ? '<button type="button" class="primary" data-action="ten">再开十包</button>' : '<a href="#market" class="primary">查看市场</a>'}</div>
+        <div><button type="button" class="primary" data-action="${pack.id === 'base' ? 'prepare-ten' : 'prepare-one'}">${pack.id === 'base' ? '再开十包' : '再开一包'}</button></div>
       </div>
       <div class="cards-grid result-spread">${order.map(({ card, index }) => cardTile(card, catalog, receipt.results[index].copies === 1 ? '新卡' : '重复')).join('')}</div>`;
   }
@@ -208,10 +210,11 @@ function start(catalog) {
   }
 
   function albumPage() {
-    const pages = ['卡牌', '冠军阵容', '选手生涯', '成就'];
-    const tabs = `<div class="filters collection-tabs" aria-label="图鉴分类">${pages.map(section =>
-      `<button type="button" class="secondary" data-action="album-section" data-id="${section}" aria-pressed="${section === albumSection}">${section}</button>`).join('')}</div>`;
-    const title = heading('收藏图鉴', `<span>${stats.counts.size} / ${catalog.cards.size} 已收录 · ${stats.duplicates} 张重复</span>`);
+    const pages = ['卡牌', '冠军阵容', '选手生涯', '成就', '抽卡记录'];
+    const tabs = `<div class="collection-tabs" aria-label="图鉴分类">${pages.map(section =>
+      `<button type="button" data-action="album-section" data-id="${section}" aria-pressed="${section === albumSection}">${section === '抽卡记录' ? '记录' : section}</button>`).join('')}</div>`;
+    const title = `<div class="section-head archive-head"><h1>收藏图鉴</h1><div class="archive-progress"><span><b>${stats.counts.size} / ${catalog.cards.size}</b> 已收录</span><progress aria-label="卡牌收录进度" max="${catalog.cards.size}" value="${stats.counts.size}"></progress></div></div>`;
+    if (albumSection === '抽卡记录') return `${title}${tabs}${historyPage()}`;
     if (albumSection !== '卡牌') return `${title}${tabs}${collectionPage()}`;
     const output = [...catalog.cards.values()].filter(card => (album.rarity === 'all' || card.rarity === album.rarity)
       && (album.team === 'all' || card.team === album.team) && (album.owned === 'all' || stats.counts.has(card.id)));
@@ -241,26 +244,43 @@ function start(catalog) {
 
   function marketPage() {
     const all = [...catalog.packs.values()];
-    const sections = ['基础', '特辑', '战队', '分路'];
-    const shelves = marketSection === '全部' ? sections : [marketSection];
-    const forShelf = section => all.filter(pack => section === '上架' ? (pack.id === 'base' || market.offered.has(pack.id)) : pack.section === section);
+    const sections = ['上架', '全部', '特辑', '战队', '分路'];
+    const hasBase = marketSection === '上架' || marketSection === '全部';
+    const themes = all.filter(pack => pack.id !== 'base' && (
+      marketSection === '全部' || (marketSection === '上架' ? market.offered.has(pack.id) : pack.section === marketSection)
+    ));
     const count = catalog.rules.market.claims;
-    return `${heading('卡包市场', `<span>本轮可领取 ${market.remaining} / ${count}</span>`)}
-      <div class="market-refresh"><span>${market.frozen ? '设备时间早于上次领取时段' : `北京时间 ${refreshTime.format(market.next)} 换班`}</span><button type="button" class="text-button" data-action="market-rules">领取规则</button></div>
-      <div class="filters market-filters" aria-label="卡包分类">${['上架', '全部', ...sections].map(section =>
-        `<button type="button" class="secondary" data-action="market-filter" data-id="${section}" aria-pressed="${section === marketSection}">${section}</button>`).join('')}</div>
-      ${shelves.map(section => `<section class="shelf">
-        <h2>${section === '上架' ? '本轮卡包' : section}</h2><div class="packs-grid">${forShelf(section).map(pack => `
-          <article class="market-pack">
-            <div class="mini-stage" style="--mini:${esc(packTheme(catalog, pack).theme)}">${packArt(catalog, pack, { mini: true })}</div>
-            <div class="market-caption"><h3>${esc(pack.name)}</h3><p>${pack.eligible.length} 款赛季卡${pack.id === 'base' ? ' · 不限量' : stock(pack.id) ? ` · 已领 ${stock(pack.id)} 包` : ''}</p></div>
-            <div class="market-actions">
-              ${stock(pack.id) > 0 ? `<button type="button" class="secondary" data-action="choose" data-id="${esc(pack.id)}" ${storageProblem ? 'disabled' : ''}>去开包</button>` : ''}
-              ${pack.id === 'base' ? '' : pack.closed ? `<span class="pack-unavailable">${esc(pack.closed)}</span>` : market.offered.has(pack.id) ?
-                `<button type="button" class="secondary" data-action="claim" data-id="${esc(pack.id)}" ${!market.remaining || storageProblem ? 'disabled' : ''}>${market.remaining ? '领取一包' : '本轮已领完'}</button>` : '<span class="pack-unavailable">等候轮换</span>'}
-              ${!pack.closed ? `<button type="button" class="text-button" data-action="odds" data-id="${esc(pack.id)}" aria-label="${esc(pack.name)}掉率">掉率</button>` : ''}
-            </div>
-          </article>`).join('')}</div></section>`).join('')}`;
+    return `<div class="section-head market-head">
+      <h1>卡包市场</h1><button type="button" class="market-quota" data-action="market-rules" aria-label="领取规则，本轮可领取 ${market.remaining} / ${count}"><span>可领 <b>${market.remaining}/${count}</b></span><i aria-hidden="true">i</i></button>
+      </div>
+      <div class="market-filters" aria-label="卡包分类">${sections.map(section =>
+        `<button type="button" data-action="market-filter" data-id="${section}" aria-pressed="${section === marketSection}">${section}</button>`).join('')}</div>
+      ${hasBase ? marketPack(catalog.packs.get('base'), true) : ''}
+      <section class="shelf">
+        <div class="shelf-heading"><h2>${hasBase ? '主题卡包' : marketSection}</h2><span>${market.frozen ? '校准设备时间后可领' : `${refreshTime.format(market.next)} 轮换`}</span></div>
+        <div class="packs-grid">${themes.map(pack => marketPack(pack)).join('')}</div>
+      </section>`;
+  }
+
+  function marketPack(pack, base = false) {
+    const theme = packTheme(catalog, pack);
+    const quantity = stock(pack.id);
+    const offered = market.offered.has(pack.id);
+    const claimable = offered && market.remaining > 0 && !pack.closed;
+    const available = base || quantity > 0;
+    const name = esc(pack.name);
+    const id = esc(pack.id);
+    const disabled = storageProblem ? ' disabled' : '';
+    const status = base ? '不限量' : quantity ? `已领 ${quantity} 包` : pack.closed || (offered ? claimable ? '本轮上架' : '本轮领完' : '等候轮换');
+    const claim = `<button type="button" data-action="claim" data-id="${id}"${disabled}${available ? ' aria-label="领取一包"' : ''}>${available ? '<span aria-hidden="true">+</span>' : '领取一包'}</button>`;
+    return `<article class="market-pack${base ? ' base-shelf' : ''}" data-market-state="${available ? 'owned' : claimable ? 'available' : 'unavailable'}" style="--mini:${esc(theme.theme)};--shelf-ink:${esc(theme.color)}">
+      <div class="mini-stage">${packArt(catalog, pack, { mini: true })}</div>
+      <div class="market-caption"><h3>${name}</h3><span>${esc(status)}</span></div>
+      <div class="market-actions">
+        ${available ? `<button type="button" data-action="choose" data-id="${id}"${disabled}>去开包 <span aria-hidden="true">›</span></button>` : ''}
+        ${claimable && !base ? claim : ''}
+      </div>
+    </article>`;
   }
 
   function historyPage() {
@@ -272,7 +292,7 @@ function start(catalog) {
         return `<button type="button" class="record-chip" data-action="detail" data-id="${esc(id)}"><b>${esc(card.name)}</b><span>${card.rarity}</span></button>`;
       }).join('')}</div>
     </li>`).join('');
-    return `${heading('抽卡记录', `<span>共 ${stats.total} 张 · ${save.ledger.length} 次开包</span>`)}
+    return `<p class="record-total">${stats.total} 张 · ${stats.duplicates} 张重复 · ${save.ledger.length} 次开包</p>
       ${rows.length ? `<ol class="history-list">${batches}</ol>` : '<p class="empty">还没有抽卡记录。<a href="#open">开第一包</a></p>'}
       ${save.ledger.length > historyLimit ? '<button type="button" class="secondary" data-action="more">加载更早记录</button>' : ''}`;
   }
@@ -296,7 +316,7 @@ function start(catalog) {
       if (link.dataset.route === page) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-    main.innerHTML = { open: home, album: albumPage, market: marketPage, history: historyPage }[page]();
+    main.innerHTML = { open: home, album: albumPage, market: marketPage }[page]();
   }
 
   function scheduleRefresh() {
@@ -444,20 +464,14 @@ function start(catalog) {
   }
 
   async function open(count, keyboard = false) {
-    if (busy || storageProblem || !['idle', 'revealed', 'summary'].includes(phase)) return;
+    if (busy || storageProblem || phase !== 'idle') return;
     const from = tearProgress;
     cancelAnimationFrame(tearFrame);
     busy = true;
     const packId = selected().id;
     const beforeLevel = level();
-    const previousPhase = phase;
-    const repeat = phase !== 'idle';
     try {
-      if (repeat) {
-        phase = 'arriving';
-        render();
-        await waitAnimation('.is-arriving .stage-pack', 360);
-      } else if (packTurned) {
+      if (packTurned) {
         setPackAngle(packAngle - 180);
         await waitAnimation('.is-idle .packet');
       }
@@ -483,7 +497,6 @@ function start(catalog) {
       if (keyboard) focus('.card-back');
       announcer.textContent = `已开启 ${count} 包。${level() > beforeLevel ? '升至 ' + level() + ' 级。' : ''}`;
     } catch (error) {
-      if (phase === 'arriving') { phase = previousPhase; render(); }
       const packet = main.querySelector('button.packet.under-tension');
       if (packet) relaxTear(packet);
       else main.querySelector('.is-gripped')?.classList.remove('is-gripped');
@@ -542,7 +555,24 @@ function start(catalog) {
     } finally { busy = false; }
   }
 
-  function reset() { receipt = null; phase = 'idle'; index = 0; packTurned = false; packAngle = 0; }
+  function reset() {
+    receipt = null;
+    phase = 'idle';
+    index = 0;
+    packTurned = false;
+    packAngle = 0;
+    preparedCount = 1;
+    freshPack = false;
+  }
+
+  function prepareNext(count, keyboard) {
+    if (busy) return;
+    reset();
+    preparedCount = count;
+    freshPack = true;
+    render();
+    if (keyboard) focus('.packet');
+  }
 
   function act(action, control, keyboard) {
     if (['settings', 'odds', 'detail', 'market-rules'].includes(action)) { if (!busy) overlays(action, control); return; }
@@ -554,7 +584,10 @@ function start(catalog) {
         setPackAngle(packAngle + (packTurned ? -180 : 180));
         break;
       }
-      case 'tear': void open(1, keyboard); break;
+      case 'tear': void open(selected().id === 'base' ? preparedCount : 1, keyboard); break;
+      case 'single': void open(1, keyboard); break;
+      case 'prepare-one': prepareNext(1, keyboard); break;
+      case 'prepare-ten': prepareNext(10, keyboard); break;
       case 'ten': void open(10, keyboard); break;
       case 'both': void open(2, keyboard); break;
       case 'flip': void flip(keyboard); break;
@@ -571,7 +604,6 @@ function start(catalog) {
         }
         break;
       case 'skip': if (!busy) { sound('flip'); phase = 'summary'; render(); focus('.result-controls button'); } break;
-      case 'reset': if (!busy) { reset(); render(); focus('.packet'); } break;
       case 'choose': void choosePack(control.dataset.id); break;
       case 'claim': void claim(control.dataset.id); break;
       case 'market-filter': marketSection = control.dataset.id; render(); focus('[aria-pressed="true"]'); break;
@@ -597,6 +629,10 @@ function start(catalog) {
   }
 
   document.addEventListener('click', event => {
+    if (suppressFlipClick && event.detail && event.target.closest('.reveal-card')) {
+      suppressFlipClick = false;
+      return;
+    }
     const control = event.target.closest('[data-action]');
     if (control?.matches('.packet') && event.detail) {
       if (suppressPacketClick) { suppressPacketClick = false; return; }
@@ -656,6 +692,7 @@ function start(catalog) {
     }
   });
   main.addEventListener('pointerdown', event => {
+    suppressFlipClick = false;
     const back = event.target.closest('button.card-back');
     if (back && event.pointerType === 'touch' && event.isPrimary) {
       touchFlip = { id: event.pointerId, x: event.clientX, y: event.clientY, button: back };
@@ -710,7 +747,11 @@ function start(catalog) {
     if (touchFlip?.id === event.pointerId) {
       const { x, y, button } = touchFlip;
       touchFlip = null;
-      if (button.contains(event.target) && Math.hypot(event.clientX - x, event.clientY - y) < 12) void flip();
+      if (button.contains(event.target) && Math.hypot(event.clientX - x, event.clientY - y) < 12) {
+        // A reduced-motion flip immediately swaps the button under this touch.
+        suppressFlipClick = true;
+        void flip();
+      }
       return;
     }
     if (drag?.id !== event.pointerId) return;
@@ -722,7 +763,7 @@ function start(catalog) {
     if (mode === 'rotate') {
       settleRotation(packet, Math.abs(dx) >= 44 && Math.abs(dy) < 48 ? Math.sign(dx) * 180 : 0);
     } else if (dx > 44 && Math.abs(dy) < 48) {
-      void open(1);
+      void open(selected().id === 'base' ? preparedCount : 1);
     } else {
       relaxTear(packet);
     }
@@ -758,6 +799,8 @@ function start(catalog) {
     card.style.setProperty('--card-y', `${(x - .5) * 20}deg`);
     card.style.setProperty('--card-x', `${(.5 - y) * 16}deg`);
     card.style.setProperty('--foil-x', `${x * 100}%`);
+    card.style.setProperty('--foil-y', `${y * 100}%`);
+    card.style.setProperty('--foil-angle', `${111 + x * 61 - y * 18}deg`);
   }
   function releaseCard(event) {
     const card = event.target.closest('.showcase-face');
@@ -765,6 +808,8 @@ function start(catalog) {
       card.style.removeProperty('--card-x');
       card.style.removeProperty('--card-y');
       card.style.removeProperty('--foil-x');
+      card.style.removeProperty('--foil-y');
+      card.style.removeProperty('--foil-angle');
     }
   }
   dialog.addEventListener('pointerdown', tiltCard);
@@ -792,6 +837,8 @@ function start(catalog) {
       dialog.close();
       if (page === getPage()) return;
     }
+    if (location.hash === '#history') albumSection = '抽卡记录';
+    toast.hidden = true;
     page = getPage();
     render();
     main.focus();

@@ -1,5 +1,6 @@
 import { artFor, sceneLayout } from './art.mjs';
 import { number, stars, themeFor } from './render.mjs';
+import { finishes } from './finish.mjs';
 
 export function downloadBlob(blob, name) {
   const url = URL.createObjectURL(blob);
@@ -28,8 +29,9 @@ export async function makeShare(card, catalog, format = 'card') {
   canvas.height = poster ? 1920 : 1024;
   const ctx = canvas.getContext('2d');
   const premium = card.rarity === 'UR' || card.rarity === 'SSR';
-  const foil = card.rarity === 'UR' ? '#775020' : '#3e5c6a';
-  const foilPaper = card.rarity === 'UR' ? '#f6e8bb' : '#ebf0ef';
+  const finish = finishes[card.rarity];
+  const foil = finish.ink;
+  const foilPaper = finish.stamp;
   const rect = (color, x, y, w, h) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
   const line = (color, x, y, w, h, width = 2) => { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.strokeRect(x, y, w, h); };
   const text = (value, x, y, size, color, { weight = 500, width } = {}) => {
@@ -51,7 +53,7 @@ export async function makeShare(card, catalog, format = 'card') {
   const light = ctx.createRadialGradient(canvas.width / 2, canvas.height * .43, 85,
     canvas.width / 2, canvas.height * .47, canvas.height * .61);
   light.addColorStop(0, '#fffdf1');
-  light.addColorStop(.66, team.background);
+  light.addColorStop(.59, finish.paper.at(-1));
   light.addColorStop(1, '#f5f2e8');
   rect(light, 0, 0, canvas.width, canvas.height);
   if (poster) {
@@ -66,13 +68,9 @@ export async function makeShare(card, catalog, format = 'card') {
     ctx.scale(1.25, 1.25);
   }
   const paper = ctx.createLinearGradient(53, 60, 650, 923);
-  paper.addColorStop(0, '#fffdfa');
-  paper.addColorStop(.57, '#fffcf4');
-  paper.addColorStop(1, team.background);
+  finish.paper.forEach((color, i) => paper.addColorStop(i / (finish.paper.length - 1), color));
   const frame = ctx.createLinearGradient(53, 60, 715, 923);
-  if (card.rarity === 'UR') ['#9c7438', '#f6dcaa', '#bddabf', '#a6bdcf', '#d4afc6', '#a6794a'].forEach((color, index) => frame.addColorStop(index / 5, color));
-  else if (premium) ['#728491', '#e6efec', '#788b9a'].forEach((color, index) => frame.addColorStop(index / 2, color));
-  else { frame.addColorStop(0, team.border); frame.addColorStop(1, team.primary); }
+  finish.rim.forEach((color, i) => frame.addColorStop(i / (finish.rim.length - 1), color));
   ctx.beginPath();
   ctx.roundRect(53, 60, 662, 863, 17);
   ctx.fillStyle = paper;
@@ -84,17 +82,17 @@ export async function makeShare(card, catalog, format = 'card') {
   ctx.strokeStyle = frame;
   ctx.lineWidth = premium ? 7 : 4;
   ctx.stroke();
-  line(premium ? foil : team.border, 67, 74, 634, 835, 1);
+  line(finish.rim[0], 67, 74, 634, 835, 1);
   if (premium) {
     line(foil, 73, 80, 622, 823, 1);
     for (const [x, y] of [[67, 74], [701, 74], [67, 909], [701, 909]]) {
       rect(foil, x - 4, y - 4, 8, 8);
     }
   }
-  text('KPL  赛季收藏', 87, 124, 28, team.text, { weight: 800 });
-  rect(premium ? foilPaper : team.primary, 581, 90, 100, 48);
-  if (premium) line(foil, 581, 90, 100, 48);
-  text(card.rarity, 598, 124, 30, premium ? foil : '#fffaf0', { weight: 750 });
+  text('KPL  赛季收藏', 87, 124, 28, foil, { weight: 800 });
+  rect(foilPaper, 581, 90, 100, 48);
+  line(foil, 581, 90, 100, 48);
+  text(card.rarity, 598, 124, 30, foil, { weight: 750 });
   ctx.imageSmoothingEnabled = false;
   const artX = 87;
   const artY = 151;
@@ -125,16 +123,16 @@ export async function makeShare(card, catalog, format = 'card') {
   if (['SR', 'SSR', 'UR'].includes(card.rarity)) {
     const glaze = ctx.createLinearGradient(artX, artY, artX + artWidth * .8, artY + artHeight);
     const colors = card.rarity === 'UR' ? ['#f1add124', '#fff1b325', '#d7ffd30c', '#b7dcff3c', '#ffc5ec20'] :
-      ['#ffffff00', '#ffffff00', card.rarity === 'SSR' ? '#e5f9ff45' : '#f5faff30', '#ffffff00', '#ffffff00'];
+      ['#ffffff00', '#ffffff00', card.rarity === 'SSR' ? '#ffe6a152' : '#ead6ff46', '#ffffff00', '#ffffff00'];
     colors.forEach((color, index) => glaze.addColorStop(index / 4, color));
     rect(glaze, artX, artY, artWidth, artHeight);
   }
   line(team.border, artX, artY, artWidth, artHeight);
   const badgeSize = artWidth * .12;
   ctx.drawImage(club, artX + artWidth * .94 - badgeSize, artY + artHeight * .08, badgeSize, badgeSize);
-  text(card.name, 87, 544, 76, team.text, { weight: 850, width: 410 });
+  text(card.name, 87, 544, 76, foil, { weight: 850, width: 410 });
   ctx.textAlign = 'right';
-  text(stars[card.rarity], 679, 531, 29, premium ? foil : team.primary, { width: 165 });
+  text(stars[card.rarity], 679, 531, 29, foil, { width: 165 });
   ctx.textAlign = 'left';
   rect(team.primary, 87, 567, 594, 60);
   ctx.save();
