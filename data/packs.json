@@ -1,0 +1,21 @@
+[
+  {"id":"base","name":"基础卡包","section":"基础","mark":"cup","color":"#274862","accent":"#9bb6c1","theme":"#e4ebed","filter":{}},
+  {"id":"champion","name":"冠军卡包","section":"特辑","mark":"cup","color":"#775323","accent":"#ddbc7b","theme":"#f3e9d2","filter":{"honor":"champion"},"weights":[0,58,32,9,1]},
+  {"id":"heritage","name":"远古选手卡包","section":"特辑","mark":"flag","color":"#5e4840","accent":"#cfa591","theme":"#eee5de","filter":{"throughYear":2020},"weights":[0,67,32,0,1]},
+  {"id":"fmvp","name":"FMVP 卡包","section":"特辑","mark":"star","color":"#68373e","accent":"#dca794","theme":"#f1e0dc","filter":{"honor":"fmvp"},"weights":[0,0,90,9,1]},
+  {"id":"team-ag","name":"成都 AG 专属包","section":"战队","mark":"flag","team":"10027","filter":{"team":"10027"},"weights":[0,0,90,9,1]},
+  {"id":"team-wolves","name":"重庆狼队专属包","section":"战队","mark":"flag","team":"10001","filter":{"team":"10001"}},
+  {"id":"team-estar","name":"eStarPro 专属包","section":"战队","mark":"flag","team":"10006","filter":{"team":"10006"}},
+  {"id":"team-wb","name":"北京 WB 专属包","section":"战队","mark":"flag","team":"10003","filter":{"team":"10003"}},
+  {"id":"team-ttg","name":"广州 TTG 专属包","section":"战队","mark":"flag","team":"10017","filter":{"team":"10017"},"weights":[60,40,0,0,0]},
+  {"id":"team-hero","name":"南京 Hero 专属包","section":"战队","mark":"flag","team":"10007","filter":{"team":"10007"}},
+  {"id":"team-lgd","name":"杭州 LGD 专属包","section":"战队","mark":"flag","team":"10031","filter":{"team":"10031"}},
+  {"id":"team-rw","name":"济南 RW 侠专属包","section":"战队","mark":"flag","team":"10018","filter":{"team":"10018"}},
+  {"id":"team-dyg","name":"深圳 DYG 专属包","section":"战队","mark":"flag","team":"10008","filter":{"team":"10008"}},
+  {"id":"team-drg","name":"佛山 DRG 专属包","section":"战队","mark":"flag","team":"10016","filter":{"team":"10016"}},
+  {"id":"lane-clash","name":"对抗路专属包","section":"分路","mark":"lanes","color":"#743f37","accent":"#e2b2a3","theme":"#eedcce","filter":{"lane":"对抗路"},"weights":[0,98,0,0,2]},
+  {"id":"lane-jungle","name":"打野专属包","section":"分路","mark":"lanes","color":"#3d5a47","accent":"#afc0a2","theme":"#e1eadc","filter":{"lane":"打野"},"weights":[0,58,34,7,1]},
+  {"id":"lane-mid","name":"中路专属包","section":"分路","mark":"lanes","color":"#414d79","accent":"#b4bcdf","theme":"#e0e5f4","filter":{"lane":"中路"},"weights":[57,29,10,3.5,0.5]},
+  {"id":"lane-farm","name":"发育路专属包","section":"分路","mark":"lanes","color":"#795521","accent":"#d4be87","theme":"#f1e7cd","filter":{"lane":"发育路"},"weights":[96,0,0,4,0]},
+  {"id":"lane-roam","name":"游走专属包","section":"分路","mark":"lanes","color":"#655271","accent":"#beb0c6","theme":"#ece2f0","filter":{"lane":"游走"},"weights":[59,26,15,0,0]}
+]

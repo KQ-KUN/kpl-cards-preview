@@ -1,0 +1,19 @@
+{
+  "tiers": ["N", "R", "SR", "SSR", "UR"],
+  "start": [68, 23, 7, 1.8, 0.2],
+  "mature": [39, 31, 19, 8, 3],
+  "matureLevel": 25,
+  "curve": 0.065,
+  "xpPerLevel": 12,
+  "xpPerCard": [1, 2, 3, 5, 8],
+  "market": {
+    "hours": 8,
+    "claims": 2,
+    "rotationSize": 4,
+    "minimumCards": 3,
+    "minimumTiers": 2,
+    "topRateCap": 12,
+    "urRateCap": 2,
+    "xpPerCard": 1
+  }
+}

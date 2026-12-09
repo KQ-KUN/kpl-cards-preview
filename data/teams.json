@@ -1,0 +1,12 @@
+{
+  "10001":{"name":"重庆狼队","history":["QGhappy","重庆QGhappy"],"mark":"cq","primary":"#785219","secondary":"#d5ab58","background":"#f1e6c9","border":"#a77e3c","text":"#513711","periods":{},"badges":{"cq":"assets/teams/cq.png"}},
+  "10003":{"name":"北京WB","history":["TS","WB.TS"],"mark":"wb","primary":"#894a20","secondary":"#deaa65","background":"#f5e6d3","border":"#af753e","text":"#603916","periods":{"L20200001":{"name":"TS","mark":"ts"},"L20200003":{"name":"TS","mark":"ts"}},"badges":{"wb":"assets/teams/wb.png","ts":"assets/teams/ts.png"}},
+  "10006":{"name":"武汉eStarPro","history":["eStarPro"],"mark":"es","primary":"#2f547b","secondary":"#7ea8cc","background":"#e1ebf5","border":"#5579a3","text":"#243e59","periods":{},"badges":{"es":"assets/teams/es.png"}},
+  "10007":{"name":"南京Hero久竞","history":["Hero久竞","南京Hero","南通Hero久竞"],"mark":"he","primary":"#604773","secondary":"#b8a0c4","background":"#ece3ef","border":"#856d94","text":"#493553","periods":{},"badges":{"he":"assets/teams/he.png"}},
+  "10008":{"name":"深圳DYG","history":["JC","DYG.JC","DYG"],"mark":"dy","primary":"#30566c","secondary":"#81afbd","background":"#e0ecef","border":"#678f9e","text":"#244657","periods":{"L20200001":{"name":"DYG"}},"badges":{"dy":"assets/teams/dy.png"}},
+  "10016":{"name":"佛山DRG","history":["GK","佛山GK","佛山DRG.GK"],"mark":"dr","primary":"#654c42","secondary":"#bd8d72","background":"#f0e4da","border":"#a98473","text":"#563b2e","periods":{},"badges":{"dr":"assets/teams/dr.png"}},
+  "10017":{"name":"广州TTG","history":["XQ","广州TTG.XQ"],"mark":"tt","primary":"#246763","secondary":"#7fb9b2","background":"#dfeee9","border":"#5c938e","text":"#234c4b","periods":{},"badges":{"tt":"assets/teams/tt.png"}},
+  "10018":{"name":"济南RW侠","history":["RW侠"],"mark":"rw","primary":"#874637","secondary":"#c0907b","background":"#eee1d8","border":"#a57c6c","text":"#603728","periods":{},"badges":{"rw":"assets/teams/rw.png"}},
+  "10027":{"name":"成都AG超玩会","history":["AG超玩会"],"mark":"ag","primary":"#9a3240","secondary":"#d3878a","background":"#f3dfde","border":"#ad5961","text":"#5d2028","periods":{"L20190004":{"name":"AG超玩会"}},"badges":{"ag":"assets/teams/ag.png"}},
+  "10031":{"name":"杭州LGD.NBW","history":["杭州LGD大鹅"],"mark":"lg","primary":"#9e3e44","secondary":"#d68e87","background":"#f4e2df","border":"#a96c68","text":"#632b31","periods":{"KPL2023S1":{"name":"杭州LGD大鹅"}},"badges":{"lg":"assets/teams/lg.png"}}
+}

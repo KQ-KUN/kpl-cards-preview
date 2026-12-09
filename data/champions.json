@@ -1,0 +1,254 @@
+[
+  {
+    "id": "KPL2024S2",
+    "name": "2024 KPL 夏季赛",
+    "team": "成都AG超玩会",
+    "source": "https://prod.comp.smoba.qq.com/leaguesite/battle/open?battle_id=1054884368_36_1726395308",
+    "players": [
+      {
+        "name": "轩染",
+        "card": null
+      },
+      {
+        "name": "钟意",
+        "card": null
+      },
+      {
+        "name": "长生",
+        "card": null
+      },
+      {
+        "name": "一诺",
+        "card": "yinuo-kpl2024s2-10027"
+      },
+      {
+        "name": "大帅",
+        "card": "dashuai-kpl2024s2-10027"
+      }
+    ]
+  },
+  {
+    "id": "KPL2023S2",
+    "name": "2023 KPL 夏季赛",
+    "team": "广州TTG",
+    "source": "https://prod.comp.smoba.qq.com/leaguesite/battle/open?battle_id=420938241_22_1694337425",
+    "players": [
+      {
+        "name": "清清",
+        "card": "qingqing-kpl2023s2-10017"
+      },
+      {
+        "name": "不然",
+        "card": null
+      },
+      {
+        "name": "紫幻",
+        "card": null
+      },
+      {
+        "name": "风箫",
+        "card": null
+      },
+      {
+        "name": "帆帆",
+        "card": null
+      }
+    ]
+  },
+  {
+    "id": "KPL2023S1",
+    "name": "2023 KPL 春季赛",
+    "team": "重庆狼队",
+    "source": "https://prod.comp.smoba.qq.com/leaguesite/battle/open?battle_id=488047105_24_1683972869",
+    "players": [
+      {
+        "name": "Fly",
+        "card": "fly-kpl2023s1-10001"
+      },
+      {
+        "name": "小胖",
+        "card": null
+      },
+      {
+        "name": "向鱼",
+        "card": null
+      },
+      {
+        "name": "妖刀",
+        "card": null
+      },
+      {
+        "name": "帆帆",
+        "card": null
+      }
+    ]
+  },
+  {
+    "id": "KPL2022S2",
+    "name": "2022 KPL 夏季赛",
+    "team": "重庆狼队",
+    "source": "https://prod.comp.smoba.qq.com/leaguesite/battle/open?battle_id=387580417_21_1662199609",
+    "players": [
+      {
+        "name": "Fly",
+        "card": null
+      },
+      {
+        "name": "小胖",
+        "card": "xiaopang-kpl2022s2-10001"
+      },
+      {
+        "name": "向鱼",
+        "card": null
+      },
+      {
+        "name": "妖刀",
+        "card": null
+      },
+      {
+        "name": "帆帆",
+        "card": null
+      }
+    ]
+  },
+  {
+    "id": "KPL2022S1",
+    "name": "2022 KPL 春季赛",
+    "team": "武汉eStarPro",
+    "source": "https://prod.comp.smoba.qq.com/leaguesite/battle/open?battle_id=2132410625_215_1652004218",
+    "players": [
+      {
+        "name": "坦然",
+        "card": null
+      },
+      {
+        "name": "花海",
+        "card": "huahai-kpl2022s1-10006"
+      },
+      {
+        "name": "清融",
+        "card": null
+      },
+      {
+        "name": "易峥",
+        "card": null
+      },
+      {
+        "name": "子阳",
+        "card": null
+      }
+    ]
+  },
+  {
+    "id": "KPL2021S1",
+    "name": "2021 KPL 春季赛",
+    "team": "南京Hero久竞",
+    "source": "https://prod.comp.smoba.qq.com/leaguesite/battle/open?battle_id=387449345_14_1624702897",
+    "players": [
+      {
+        "name": "星痕",
+        "card": null
+      },
+      {
+        "name": "无畏",
+        "card": null
+      },
+      {
+        "name": "清融",
+        "card": "qingrong-kpl2021s1-10007"
+      },
+      {
+        "name": "久酷",
+        "card": null
+      },
+      {
+        "name": "子阳",
+        "card": null
+      }
+    ]
+  },
+  {
+    "id": "KCC2020W",
+    "name": "2020 冬季冠军杯",
+    "team": "北京JDG",
+    "source": "https://prod.comp.smoba.qq.com/leaguesite/battle/open?battle_id=35062273_16_1611393967",
+    "players": [
+      {
+        "name": "星痕",
+        "card": null
+      },
+      {
+        "name": "无畏",
+        "card": "wuwei-kcc2020w-10007"
+      },
+      {
+        "name": "清融",
+        "card": null
+      },
+      {
+        "name": "久酷",
+        "card": null
+      },
+      {
+        "name": "子阳",
+        "card": null
+      }
+    ]
+  },
+  {
+    "id": "KCC2020",
+    "name": "2020 世界冠军杯",
+    "team": "北京WB",
+    "source": "https://prod.comp.smoba.qq.com/leaguesite/battle/open?battle_id=454492673_60_1597569247",
+    "players": [
+      {
+        "name": "神人",
+        "card": null
+      },
+      {
+        "name": "暖阳",
+        "card": "nuanyang-l20200003-10003"
+      },
+      {
+        "name": "千世",
+        "card": null
+      },
+      {
+        "name": "诗酒",
+        "card": null
+      },
+      {
+        "name": "阿豆",
+        "card": null
+      }
+    ]
+  },
+  {
+    "id": "KPL2020S1",
+    "name": "2020 KPL 春季赛",
+    "team": "TS",
+    "source": "https://prod.comp.smoba.qq.com/leaguesite/battle/open?battle_id=34406913_73_1592043183",
+    "players": [
+      {
+        "name": "神人",
+        "card": null
+      },
+      {
+        "name": "暖阳",
+        "card": null
+      },
+      {
+        "name": "千世",
+        "card": null
+      },
+      {
+        "name": "诗酒",
+        "card": null
+      },
+      {
+        "name": "阿豆",
+        "card": "adou-l20200001-10003"
+      }
+    ]
+  }
+]

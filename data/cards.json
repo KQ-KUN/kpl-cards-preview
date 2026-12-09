@@ -1,0 +1,633 @@
+[
+  {
+    "id": "yinuo-kpl2024s2-10027",
+    "serial": 1,
+    "playerId": "924F7C93F262FC99443B7C27E9A3D6AA",
+    "name": "一诺",
+    "seasonId": "KPL2024S2",
+    "season": "2024年KPL夏季赛",
+    "year": 2024,
+    "team": "10027",
+    "lane": "发育路",
+    "rarity": "SSR",
+    "games": 84,
+    "portrait": "assets/portraits/yinuo-10027.png",
+    "heroes": [
+      "伽罗",
+      "公孙离",
+      "司空震",
+      "后羿",
+      "孙尚香",
+      "戈娅"
+    ],
+    "honors": [
+      "总决赛冠军首发"
+    ],
+    "tags": [
+      "champion"
+    ],
+    "story": "成都 AG 在总决赛以 4 比 1 战胜苏州 KSG，捧起队史第二座银龙杯。",
+    "source": {
+      "championEvent": "KPL2024S2",
+      "report": "https://www.ithome.com/0/796/264.htm"
+    }
+  },
+  {
+    "id": "fly-kpl2023s1-10001",
+    "serial": 2,
+    "playerId": "81AEA3A32BA205D61F400FA612808490",
+    "name": "Fly",
+    "seasonId": "KPL2023S1",
+    "season": "2023年KPL春季赛",
+    "year": 2023,
+    "team": "10001",
+    "lane": "对抗路",
+    "rarity": "UR",
+    "games": 69,
+    "portrait": "assets/portraits/fly-10001.png",
+    "heroes": [
+      "关羽",
+      "吕布",
+      "夏侯惇",
+      "夏洛特",
+      "姬小满",
+      "庄周"
+    ],
+    "honors": [
+      "总决赛冠军首发",
+      "总决赛最有价值选手"
+    ],
+    "tags": [
+      "champion",
+      "fmvp"
+    ],
+    "story": "重庆狼队在总决赛以 4 比 1 战胜北京 WB，Fly 获得总决赛最有价值选手。",
+    "source": {
+      "championEvent": "KPL2023S1",
+      "report": "https://m.bjnews.com.cn/detail/1683985680169391.html"
+    }
+  },
+  {
+    "id": "qingrong-kpl2021s1-10007",
+    "serial": 3,
+    "playerId": "B9134A31BCF50E4600D1DEDFB79A2735",
+    "name": "清融",
+    "seasonId": "KPL2021S1",
+    "season": "2021KPL春季赛",
+    "year": 2021,
+    "team": "10007",
+    "lane": "中路",
+    "rarity": "SSR",
+    "games": 80,
+    "portrait": "assets/portraits/qingrong-10007.png",
+    "heroes": [
+      "上官婉儿",
+      "不知火舞",
+      "周瑜",
+      "墨子",
+      "姜子牙",
+      "嫦娥"
+    ],
+    "honors": [
+      "总决赛冠军首发",
+      "总决赛最有价值选手"
+    ],
+    "tags": [
+      "champion",
+      "fmvp"
+    ],
+    "story": "南京 Hero 久竞以 4 比 3 战胜广州 TTG。清融继冬冠杯后，再次获得总决赛最有价值选手。",
+    "source": {
+      "championEvent": "KPL2021S1",
+      "report": "https://finance.sina.cn/2021-06-27/detail-ikqciyzk2060781.d.html"
+    }
+  },
+  {
+    "id": "nuanyang-l20200003-10003",
+    "serial": 4,
+    "playerId": "B61E31C87EB42BE852DEADE5273AB0DE",
+    "name": "暖阳",
+    "seasonId": "L20200003",
+    "season": "2020世界冠军杯正赛",
+    "year": 2020,
+    "team": "10003",
+    "lane": "打野",
+    "rarity": "SR",
+    "games": 34,
+    "portrait": "assets/portraits/nuanyang-10003.png",
+    "heroes": [
+      "兰陵王",
+      "娜可露露",
+      "李白",
+      "橘右京",
+      "百里玄策",
+      "裴擒虎"
+    ],
+    "honors": [
+      "总决赛冠军首发",
+      "总决赛最有价值选手"
+    ],
+    "tags": [
+      "champion",
+      "fmvp"
+    ],
+    "story": "TS 在世冠总决赛连赢四局逆转 DYG，暖阳获得该届总决赛最有价值选手。",
+    "source": {
+      "championEvent": "KCC2020",
+      "report": "https://www.ttplus.cn/publish/app/data/2020/08/17/332020/os_news.html"
+    }
+  },
+  {
+    "id": "cat-kpl2023s1-10031",
+    "serial": 5,
+    "playerId": "A25A35A18EE5DC93117789871D929E83",
+    "name": "Cat",
+    "seasonId": "KPL2023S1",
+    "season": "2023年KPL春季赛",
+    "year": 2023,
+    "team": "10031",
+    "lane": "游走",
+    "rarity": "SR",
+    "games": 85,
+    "portrait": "assets/portraits/cat-10031.png",
+    "heroes": [
+      "兰陵王",
+      "刘邦",
+      "墨子",
+      "大乔",
+      "太乙真人",
+      "孙膑"
+    ],
+    "honors": [],
+    "tags": [],
+    "story": "",
+    "source": {
+      "championEvent": null,
+      "report": null
+    }
+  },
+  {
+    "id": "huahai-kpl2022s1-10006",
+    "serial": 6,
+    "playerId": "6317ACA4810A9CE2501FA24B0050C02F",
+    "name": "花海",
+    "seasonId": "KPL2022S1",
+    "season": "2022年KPL春季赛",
+    "year": 2022,
+    "team": "10006",
+    "lane": "打野",
+    "rarity": "SSR",
+    "games": 78,
+    "portrait": "assets/portraits/huahai-10006.png",
+    "heroes": [
+      "云缨",
+      "娜可露露",
+      "暃",
+      "橘右京",
+      "澜",
+      "裴擒虎"
+    ],
+    "honors": [
+      "总决赛冠军首发"
+    ],
+    "tags": [
+      "champion"
+    ],
+    "story": "2022 春决在线上举行，武汉 eStarPro 以 4 比 0 击败重庆狼队夺冠。",
+    "source": {
+      "championEvent": "KPL2022S1",
+      "report": "https://app.bjtitle.com/8816/newshow.php?did=867950049830928&mood=&newsid=6152562&typeid=3&uid=0"
+    }
+  },
+  {
+    "id": "wuwei-kcc2020w-10007",
+    "serial": 7,
+    "playerId": "F95EE73A43207678BF73129A2717E243",
+    "name": "无畏",
+    "seasonId": "KCC2020W",
+    "season": "2020冬季冠军杯",
+    "year": 2020,
+    "team": "10007",
+    "lane": "打野",
+    "rarity": "R",
+    "games": 26,
+    "portrait": "assets/portraits/wuwei-10007.png",
+    "heroes": [],
+    "honors": [
+      "总决赛冠军首发"
+    ],
+    "tags": [
+      "champion"
+    ],
+    "story": "南京 Hero 久竞在深圳举行的冬冠杯决赛中以 4 比 1 击败深圳 DYG，捧起冰凤凰杯。",
+    "source": {
+      "championEvent": "KCC2020W",
+      "report": "https://www.thepaper.cn/newsDetail_forward_10917636"
+    }
+  },
+  {
+    "id": "xiaopang-kpl2022s2-10001",
+    "serial": 8,
+    "playerId": "32A60408B2D697ABC6F8F84919412C37",
+    "name": "小胖",
+    "seasonId": "KPL2022S2",
+    "season": "2022年KPL夏季赛",
+    "year": 2022,
+    "team": "10001",
+    "lane": "打野",
+    "rarity": "UR",
+    "games": 51,
+    "portrait": "assets/portraits/xiaopang-10001.png",
+    "heroes": [
+      "娜可露露",
+      "宫本武藏",
+      "曜",
+      "曹操",
+      "橘右京",
+      "澜"
+    ],
+    "honors": [
+      "总决赛冠军首发",
+      "总决赛最有价值选手"
+    ],
+    "tags": [
+      "champion",
+      "fmvp"
+    ],
+    "story": "重庆狼队以 4 比 2 战胜武汉 eStarPro，打野选手小胖获得总决赛最有价值选手。",
+    "source": {
+      "championEvent": "KPL2022S2",
+      "report": "https://www.sina.cn/news/detail/5339029186808944.html"
+    }
+  },
+  {
+    "id": "jiuwei-kpl2021s1-10017",
+    "serial": 9,
+    "playerId": "5CAC8191AF8F3503F7D7C9B3A3D5D171",
+    "name": "九尾",
+    "seasonId": "KPL2021S1",
+    "season": "2021KPL春季赛",
+    "year": 2021,
+    "team": "10017",
+    "lane": "中路",
+    "rarity": "R",
+    "games": 85,
+    "portrait": "assets/portraits/jiuwei-10017.png",
+    "heroes": [
+      "上官婉儿",
+      "不知火舞",
+      "元歌",
+      "周瑜",
+      "墨子",
+      "姜子牙"
+    ],
+    "honors": [
+      "赛季亚军"
+    ],
+    "tags": [],
+    "story": "九尾与钎城随广州 TTG 打进春季总决赛，球队在巅峰对决后以 3 比 4 惜败南京 Hero 久竞。",
+    "source": {
+      "championEvent": null,
+      "report": "https://k.sina.cn/article_5497953930_147b41e8a001011odo.html"
+    }
+  },
+  {
+    "id": "qiancheng-kpl2021s1-10017",
+    "serial": 10,
+    "playerId": "B85FF8B85DEC3E142B8FD38CF06AE36F",
+    "name": "钎城",
+    "seasonId": "KPL2021S1",
+    "season": "2021KPL春季赛",
+    "year": 2021,
+    "team": "10017",
+    "lane": "发育路",
+    "rarity": "N",
+    "games": 85,
+    "portrait": "assets/portraits/qiancheng-10017.png",
+    "heroes": [
+      "伽罗",
+      "公孙离",
+      "廉颇",
+      "李元芳",
+      "澜",
+      "狄仁杰"
+    ],
+    "honors": [
+      "赛季亚军"
+    ],
+    "tags": [],
+    "story": "钎城与九尾随广州 TTG 打进春季总决赛，球队与南京 Hero 久竞打满七局，获得亚军。",
+    "source": {
+      "championEvent": null,
+      "report": "https://k.sina.cn/article_5497953930_147b41e8a001011odo.html"
+    }
+  },
+  {
+    "id": "laoshuai-l20190004-10027",
+    "serial": 11,
+    "playerId": "BTL老帅",
+    "name": "老帅",
+    "seasonId": "L20190004",
+    "season": "2019KPL秋季赛",
+    "year": 2019,
+    "team": "10027",
+    "lane": "中路",
+    "rarity": "UR",
+    "games": 79,
+    "portrait": "assets/portraits/laoshuai-10027.png",
+    "heroes": [
+      "上官婉儿",
+      "不知火舞",
+      "周瑜",
+      "墨子",
+      "妲己",
+      "姜子牙"
+    ],
+    "honors": [
+      "总决赛冠军首发",
+      "总决赛最有价值选手"
+    ],
+    "tags": [
+      "champion",
+      "fmvp"
+    ],
+    "story": "AG 超玩会以 4 比 1 击败 QGhappy，拿下队史首座 KPL 冠军。老帅获颁总决赛最有价值选手奖杯。",
+    "source": {
+      "championEvent": "KPL2019S2",
+      "report": "https://tyj.wuhan.gov.cn/zwgk_47/tydt/202001/t20200114_803756.html"
+    }
+  },
+  {
+    "id": "jiucheng-l20200001-10008",
+    "serial": 12,
+    "playerId": "919D5E5E2A9039A5E7393859C9B4E012",
+    "name": "久诚",
+    "seasonId": "L20200001",
+    "season": "2020KPL春季赛",
+    "year": 2020,
+    "team": "10008",
+    "lane": "中路",
+    "rarity": "SR",
+    "games": 76,
+    "portrait": "assets/portraits/jiucheng-10008.png",
+    "heroes": [
+      "上官婉儿",
+      "不知火舞",
+      "元歌",
+      "周瑜",
+      "墨子",
+      "夏侯惇"
+    ],
+    "honors": [],
+    "tags": [],
+    "story": "",
+    "source": {
+      "championEvent": null,
+      "report": null
+    }
+  },
+  {
+    "id": "adou-l20200001-10003",
+    "serial": 13,
+    "playerId": "6D54271544D17B374436D7189EEBC522",
+    "name": "阿豆",
+    "seasonId": "L20200001",
+    "season": "2020KPL春季赛",
+    "year": 2020,
+    "team": "10003",
+    "lane": "游走",
+    "rarity": "R",
+    "games": 90,
+    "portrait": "assets/portraits/adou-10003.png",
+    "heroes": [
+      "刘禅",
+      "刘邦",
+      "墨子",
+      "大乔",
+      "太乙真人",
+      "孙膑"
+    ],
+    "honors": [
+      "总决赛冠军首发"
+    ],
+    "tags": [
+      "champion"
+    ],
+    "story": "",
+    "source": {
+      "championEvent": "KPL2020S1",
+      "report": null
+    }
+  },
+  {
+    "id": "dashuai-kpl2024s2-10027",
+    "serial": 14,
+    "playerId": "2B8B4F16F808BA4F7BB5D862DBB85C89",
+    "name": "大帅",
+    "seasonId": "KPL2024S2",
+    "season": "2024年KPL夏季赛",
+    "year": 2024,
+    "team": "10027",
+    "lane": "游走",
+    "rarity": "SR",
+    "games": 84,
+    "portrait": "assets/portraits/dashuai-10027.png",
+    "heroes": [
+      "刘邦",
+      "墨子",
+      "大乔",
+      "太乙真人",
+      "孙膑",
+      "少司缘"
+    ],
+    "honors": [
+      "总决赛冠军首发"
+    ],
+    "tags": [
+      "champion"
+    ],
+    "story": "成都 AG 曾在胜者组决赛以 3 比 4 负于苏州 KSG，两队总决赛再遇时，成都 AG 以 4 比 1 赢下冠军。",
+    "source": {
+      "championEvent": "KPL2024S2",
+      "report": "https://www.ithome.com/0/796/264.htm"
+    }
+  },
+  {
+    "id": "fly-kpl2024s2-10018",
+    "serial": 15,
+    "playerId": "81AEA3A32BA205D61F400FA612808490",
+    "name": "Fly",
+    "seasonId": "KPL2024S2",
+    "season": "2024年KPL夏季赛",
+    "year": 2024,
+    "team": "10018",
+    "lane": "对抗路",
+    "rarity": "R",
+    "games": 86,
+    "portrait": "assets/portraits/fly-10018.png",
+    "heroes": [
+      "亚连",
+      "关羽",
+      "刘邦",
+      "夏洛特",
+      "大司命",
+      "姬小满"
+    ],
+    "honors": [],
+    "tags": [],
+    "story": "",
+    "source": {
+      "championEvent": null,
+      "report": null
+    }
+  },
+  {
+    "id": "jiuwei-kpl2024s2-10031",
+    "serial": 16,
+    "playerId": "5CAC8191AF8F3503F7D7C9B3A3D5D171",
+    "name": "九尾",
+    "seasonId": "KPL2024S2",
+    "season": "2024年KPL夏季赛",
+    "year": 2024,
+    "team": "10031",
+    "lane": "中路",
+    "rarity": "N",
+    "games": 44,
+    "portrait": "assets/portraits/jiuwei-10031.png",
+    "heroes": [
+      "上官婉儿",
+      "不知火舞",
+      "元流之子(法师)",
+      "大乔",
+      "干将莫邪",
+      "弈星"
+    ],
+    "honors": [],
+    "tags": [],
+    "story": "",
+    "source": {
+      "championEvent": null,
+      "report": null
+    }
+  },
+  {
+    "id": "qiancheng-kpl2024s2-10008",
+    "serial": 17,
+    "playerId": "B85FF8B85DEC3E142B8FD38CF06AE36F",
+    "name": "钎城",
+    "seasonId": "KPL2024S2",
+    "season": "2024年KPL夏季赛",
+    "year": 2024,
+    "team": "10008",
+    "lane": "发育路",
+    "rarity": "N",
+    "games": 43,
+    "portrait": "assets/portraits/qiancheng-10008.png",
+    "heroes": [
+      "伽罗",
+      "公孙离",
+      "司空震",
+      "后羿",
+      "孙尚香",
+      "敖隐"
+    ],
+    "honors": [],
+    "tags": [],
+    "story": "",
+    "source": {
+      "championEvent": null,
+      "report": null
+    }
+  },
+  {
+    "id": "adou-kpl2024s2-10016",
+    "serial": 18,
+    "playerId": "6D54271544D17B374436D7189EEBC522",
+    "name": "阿豆",
+    "seasonId": "KPL2024S2",
+    "season": "2024年KPL夏季赛",
+    "year": 2024,
+    "team": "10016",
+    "lane": "游走",
+    "rarity": "N",
+    "games": 65,
+    "portrait": "assets/portraits/adou-10016.png",
+    "heroes": [
+      "墨子",
+      "大乔",
+      "太乙真人",
+      "孙膑",
+      "庄周",
+      "廉颇"
+    ],
+    "honors": [],
+    "tags": [],
+    "story": "",
+    "source": {
+      "championEvent": null,
+      "report": null
+    }
+  },
+  {
+    "id": "qingrong-kpl2022s2-10006",
+    "serial": 19,
+    "playerId": "B9134A31BCF50E4600D1DEDFB79A2735",
+    "name": "清融",
+    "seasonId": "KPL2022S2",
+    "season": "2022年KPL夏季赛",
+    "year": 2022,
+    "team": "10006",
+    "lane": "中路",
+    "rarity": "N",
+    "games": 80,
+    "portrait": "assets/portraits/qingrong-10006.png",
+    "heroes": [
+      "上官婉儿",
+      "不知火舞",
+      "周瑜",
+      "姜子牙",
+      "嫦娥",
+      "嬴政"
+    ],
+    "honors": [],
+    "tags": [],
+    "story": "",
+    "source": {
+      "championEvent": null,
+      "report": null
+    }
+  },
+  {
+    "id": "qingqing-kpl2023s2-10017",
+    "serial": 20,
+    "playerId": "7E1379DA0DE522674BE6D3D950792E19",
+    "name": "清清",
+    "seasonId": "KPL2023S2",
+    "season": "2023年KPL夏季赛",
+    "year": 2023,
+    "team": "10017",
+    "lane": "对抗路",
+    "rarity": "R",
+    "games": 76,
+    "portrait": "assets/portraits/qingqing-10017.png",
+    "heroes": [
+      "亚连",
+      "关羽",
+      "刘邦",
+      "吕布",
+      "夏洛特",
+      "姬小满"
+    ],
+    "honors": [
+      "总决赛冠军首发"
+    ],
+    "tags": [
+      "champion"
+    ],
+    "story": "广州 TTG 在夏决以 4 比 2 击败重庆狼队，拿到队史首冠。清清首局使用蒙恬。",
+    "source": {
+      "championEvent": "KPL2023S2",
+      "report": "https://www.thepaper.cn/newsDetail_forward_24563017"
+    }
+  }
+]

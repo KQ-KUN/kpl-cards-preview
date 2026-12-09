@@ -1,0 +1,273 @@
+{
+  "scenes": {
+    "arena": {
+      "image": "assets/illustrations/arena.png"
+    },
+    "chengdu-ag-2024": {
+      "image": "assets/illustrations/chengdu-ag-2024.png",
+      "name": "成都 AG 电竞中心",
+      "context": "主场",
+      "source": "https://k.sina.cn/article_6380259663_17c4b094f00101edea.html"
+    },
+    "nanjing-hero-2020": {
+      "image": "assets/illustrations/nanjing-hero-2020.png",
+      "name": "南京 Hero 久竞电竞中心",
+      "context": "主场",
+      "source": "https://sports.nanjing.gov.cn/ztzl/njtyxfxcj/clxm/202307/t20230720_3967132.html"
+    },
+    "guangzhou-ttg-2021": {
+      "image": "assets/illustrations/guangzhou-ttg-2021.png",
+      "name": "广州天河区文化艺术中心",
+      "context": "主场",
+      "source": "https://tyj.gz.gov.cn/hdjl/rdhy/content/post_7946138.html"
+    },
+    "hangzhou-finals-2023": {
+      "image": "assets/illustrations/hangzhou-finals-2023.png",
+      "name": "杭州电竞中心",
+      "context": "总决赛场地",
+      "source": "https://app.bjtitle.com/8816/newshow.php?did=867950049830928&mood=&newsid=6346352&typeid=3&uid=0"
+    }
+  },
+  "cards": {
+    "yinuo-kpl2024s2-10027": {
+      "scene": "chengdu-ag-2024",
+      "portrait": "assets/sprites-v02/yinuo-10027.png",
+      "box": [
+        36,
+        36,
+        6,
+        2,
+        29,
+        34
+      ]
+    },
+    "fly-kpl2023s1-10001": {
+      "scene": "hangzhou-finals-2023",
+      "portrait": "assets/sprites-v02/fly-10001.png",
+      "box": [
+        36,
+        36,
+        6,
+        2,
+        29,
+        34
+      ]
+    },
+    "cat-kpl2023s1-10031": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/cat-10031.png",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        29,
+        34
+      ]
+    },
+    "dashuai-kpl2024s2-10027": {
+      "scene": "chengdu-ag-2024",
+      "box": [
+        36,
+        36,
+        8,
+        2,
+        27,
+        34
+      ],
+      "portrait": "assets/sprites-v02/dashuai-10027.png"
+    },
+    "qingrong-kpl2021s1-10007": {
+      "scene": "nanjing-hero-2020",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        29,
+        34
+      ],
+      "portrait": "assets/sprites-v02/qingrong-10007.png"
+    },
+    "wuwei-kcc2020w-10007": {
+      "scene": "nanjing-hero-2020",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        29,
+        34
+      ],
+      "portrait": "assets/sprites-v02/wuwei-10007.png"
+    },
+    "jiuwei-kpl2021s1-10017": {
+      "scene": "guangzhou-ttg-2021",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        28,
+        34
+      ],
+      "portrait": "assets/sprites-v02/jiuwei-10017.png"
+    },
+    "qiancheng-kpl2021s1-10017": {
+      "scene": "guangzhou-ttg-2021",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        28,
+        34
+      ],
+      "portrait": "assets/sprites-v02/qiancheng-10017.png"
+    },
+    "nuanyang-l20200003-10003": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/nuanyang-10003.png",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        28,
+        34
+      ]
+    },
+    "huahai-kpl2022s1-10006": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/huahai-10006.png",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        29,
+        34
+      ]
+    },
+    "xiaopang-kpl2022s2-10001": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/xiaopang-10001.png",
+      "box": [
+        36,
+        36,
+        8,
+        2,
+        28,
+        34
+      ]
+    },
+    "laoshuai-l20190004-10027": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/laoshuai-10027.png",
+      "box": [
+        36,
+        36,
+        8,
+        2,
+        27,
+        34
+      ]
+    },
+    "jiucheng-l20200001-10008": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/jiucheng-10008.png",
+      "box": [
+        36,
+        36,
+        8,
+        2,
+        28,
+        34
+      ]
+    },
+    "adou-l20200001-10003": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/adou-10003.png",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        28,
+        34
+      ]
+    },
+    "fly-kpl2024s2-10018": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/fly-10018.png",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        28,
+        34
+      ]
+    },
+    "jiuwei-kpl2024s2-10031": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/jiuwei-10031.png",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        28,
+        34
+      ]
+    },
+    "qiancheng-kpl2024s2-10008": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/qiancheng-10008.png",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        29,
+        34
+      ]
+    },
+    "adou-kpl2024s2-10016": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/adou-10016.png",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        28,
+        34
+      ]
+    },
+    "qingrong-kpl2022s2-10006": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/qingrong-10006.png",
+      "box": [
+        36,
+        36,
+        7,
+        2,
+        28,
+        34
+      ]
+    },
+    "qingqing-kpl2023s2-10017": {
+      "scene": "arena",
+      "portrait": "assets/sprites-v02/qingqing-10017.png",
+      "box": [
+        36,
+        36,
+        8,
+        2,
+        28,
+        34
+      ]
+    }
+  }
+}

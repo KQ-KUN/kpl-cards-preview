@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赛场卡册 · PR #2 视觉验收</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: auto; width: min(1080px, 100% - 32px); background: #f6f5ed; color: #253b32; font: 15px/1.6 system-ui, sans-serif }
+  header { padding: 26px 0 18px; border-bottom: 1px solid #cdd8ce }
+  a { color: #195e47; text-underline-offset: 4px }
+  h1 { margin: 0 0 8px; line-height: 1.2; font-size: clamp(29px, 5vw, 44px) }
+  h2 { margin: 26px 0 10px; font-size: 21px }
+  ul { margin: 0 0 20px; padding-left: 22px }
+  figure { margin: 0; min-width: 0 }
+  figcaption { padding: 7px 0 }
+  img, video { width: 100%; height: auto; vertical-align: middle; border-radius: 10px; border: 1px solid #d9ded2 }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px }
+  .video { display: grid; grid-template-columns: minmax(0, 330px) 1fr; gap: 16px; align-items: start }
+  .links { display: flex; flex-wrap: wrap; gap: 3px 16px }
+  footer { margin: 34px 0; padding-block: 12px; border-top: 1px solid #cdd8ce }
+  @media (max-width: 570px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } .video { grid-template-columns: 1fr } }
+</style>
+</head>
+<body>
+<header>
+  <h1>赛场卡册 · 视觉验收</h1>
+  <nav class="links" aria-label="验收链接"><a href="../">打开试玩</a><a href="https://github.com/KQ-KUN/kpl-cards/pull/2">PR #2</a><a href="./browser-results.json">浏览器测试结果</a><a href="../preview-build.json">构建提交</a></nav>
+</header>
+<main>
+  <h2>旋转、撕封与连续开包</h2>
+  <div class="video">
+    <video src="./rotation-repeat.mp4" poster="./home-mobile.png" controls playsinline preload="none" aria-label="手机竖屏开包录屏"></video>
+    <p><a href="./rotation-repeat.gif">查看 GIF</a><br>先拖动包身看正反面，再划开封口并翻面。两次「再开一包」均从新卡包入场开始，依次展示普通卡、SSR、UR。</p>
+  </div>
+  <h2>手机竖屏 · 390 px</h2>
+  <div class="grid">
+    <figure><a href="./home-mobile.png"><img src="./home-mobile.png" loading="lazy" alt="新版开包主页"></a><figcaption>开包主页</figcaption></figure>
+    <figure><a href="./pack-back.png"><img src="./pack-back.png" loading="lazy" alt="旋转后的卡包背面"></a><figcaption>卡包背面</figcaption></figure>
+    <figure><a href="./showcase-ur-clean-390.png"><img src="./showcase-ur-clean-390.png" loading="lazy" alt="纯净截图模式"></a><figcaption>UR 截图模式</figcaption></figure>
+    <figure><a href="./showcase-n-390.png"><img src="./showcase-n-390.png" loading="lazy" alt="钎城普通卡"></a><figcaption>钎城 · N</figcaption></figure>
+    <figure><a href="./showcase-ssr-390.png"><img src="./showcase-ssr-390.png" loading="lazy" alt="一诺 SSR 卡"></a><figcaption>一诺 · SSR</figcaption></figure>
+    <figure><a href="./showcase-ur-390.png"><img src="./showcase-ur-390.png" loading="lazy" alt="Fly UR 卡"></a><figcaption>Fly · UR</figcaption></figure>
+    <figure><a href="./album-mobile.png"><img src="./album-mobile.png" loading="lazy" alt="收藏图鉴"></a><figcaption>收藏图鉴</figcaption></figure>
+    <figure><a href="./market-mobile.png"><img src="./market-mobile.png" loading="lazy" alt="卡包市场"></a><figcaption>卡包市场</figcaption></figure>
+  </div>
+  <h2>其他视口</h2>
+  <ul>
+    <li>430 px · <a href="./showcase-n-430.png">钎城 N</a> · <a href="./showcase-ssr-430.png">一诺 SSR</a> · <a href="./showcase-ur-430.png">Fly UR</a> · <a href="./showcase-ur-clean-430.png">纯净截图</a></li>
+    <li>1440 px · <a href="./home-1440.png">主页</a> · <a href="./showcase-ur-1440.png">Fly UR 展示</a></li>
+  </ul>
+  <h2>浏览器导出样张</h2>
+  <ul>
+    <li>钎城 N · <a href="./qiancheng-poster.png">1080×1920 海报</a> · <a href="./qiancheng-card.png">768×1024 单卡</a></li>
+    <li>Fly UR · <a href="./fly-poster.png">1080×1920 海报</a> · <a href="./fly-card.png">768×1024 单卡</a></li>
+  </ul>
+</main>
+<footer>移动端为 Playwright Chromium 触控模拟。录屏使用固定随机序列重现三个稀有度。</footer>
+</body>
+</html>
