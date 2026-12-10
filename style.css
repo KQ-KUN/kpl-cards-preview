@@ -29,6 +29,7 @@ button, select { cursor: pointer; }
 button:disabled { cursor: default; color: var(--muted); background: #ede7d9; border-color: var(--edge); }
 button, a, input, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 :focus-visible { outline: 3px solid #2c638c; outline-offset: 3px; }
+main:focus { outline: none; }
 .page-width { width: min(1184px, 100% - 64px); margin-inline: auto; }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip:focus { position: absolute; top: 4px; left: 8px; padding: 12px; background: var(--surface); z-index: 3; }

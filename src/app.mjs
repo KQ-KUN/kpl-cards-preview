@@ -629,6 +629,11 @@ function start(catalog) {
   }
 
   document.addEventListener('click', event => {
+    if (event.target.closest('.skip')) {
+      event.preventDefault();
+      main.focus();
+      return;
+    }
     if (suppressFlipClick && event.detail && event.target.closest('.reveal-card')) {
       suppressFlipClick = false;
       return;
