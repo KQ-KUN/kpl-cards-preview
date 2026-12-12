@@ -54,6 +54,7 @@ function start(catalog) {
   let stats = tally(save, catalog);
   let page = catalog.cards.has(showcaseId()) ? 'album' : getPage();
   let phase = 'idle';
+  let launchKind = 'packet';
   let preparedCount = 1;
   let freshPack = false;
   let busy = false;
@@ -73,8 +74,6 @@ function start(catalog) {
   let tearFrame = 0;
   let tearProgress = 0;
   let suppressPacketClick = false;
-  let touchFlip = null;
-  let suppressFlipClick = false;
   let packTurned = false;
   let packAngle = 0;
   const stock = id => id === 'base' ? Infinity : market.stock.get(id) ?? 0;
@@ -139,56 +138,50 @@ function start(catalog) {
     const theme = packTheme(catalog, pack);
     const common = `style="--stage:${esc(theme.theme)};--stage-ink:${esc(theme.color)};--pack-turn:${packAngle}deg"`;
     if (phase === 'summary') return resultsPage(pack, common);
-    const back = '<span aria-hidden="true">✦</span><b>赛场卡册</b><small>KPL SEASON SERIES</small>';
-    if (phase === 'tearing' || phase === 'idle') {
-      const tearing = phase === 'tearing';
+    if (phase === 'idle') {
       const batchReady = preparedCount === 10 && pack.id === 'base';
-      const openingRare = tearing && receipt.results.some(({ card }) => ['SSR', 'UR'].includes(card.rarity));
       return `<section class="opening-layout pack-home" aria-label="${esc(pack.name)}">
           <h1 class="sr-only">赛场卡册</h1>
-          <div class="stage ${tearing ? 'is-tearing' : 'is-idle'}${freshPack && !tearing ? ' is-fresh' : ''}${packTurned && !tearing ? ' pack-turned' : ''}${openingRare ? ' opening-rare' : ''}" ${common}>
-            ${!tearing ? '<div class="pack-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>' : ''}
-            ${tearing ? `<div class="emerging-deck${receipt.results.length > 1 ? ' stacked' : ''}" aria-hidden="true"><div class="emerging-card card-back">${back}</div></div>` : ''}
-            <div class="stage-pack">${packArt(catalog, pack, { interactive: !tearing && !storageProblem, amount: tearing ? receipt.results.length : batchReady ? 10 : 1 })}
-              ${tearing ? '<span class="rip-trace" aria-hidden="true"></span><span class="foil-flecks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : ''}
-            </div>
-            ${!tearing ? '<p class="stage-hint">向右划开封口 · 拖动包身旋转</p>' : ''}
+          <div class="stage is-idle${freshPack ? ' is-fresh' : ''}${packTurned ? ' pack-turned' : ''}" ${common}>
+            <div class="pack-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
+            <div class="stage-pack">${packArt(catalog, pack, { interactive: !storageProblem, amount: batchReady ? 10 : 1 })}</div>
+            <p class="stage-hint">向右划开封口 · 拖动包身旋转</p>
           </div>
-          <div class="opening-panel${tearing ? ' during-tear' : ''}">
+          <div class="opening-panel">
             <div class="opening-actions">
               ${storageProblem ? '<p role="alert" class="error">原存档无法读取。可从设置导入备份。</p>' : ''}
-              ${batchReady ? `<button type="button" class="primary" data-action="ten" ${tearing || storageProblem ? 'disabled' : ''}>撕开十包</button>
-                <button type="button" class="secondary" data-action="single" ${tearing || storageProblem ? 'disabled' : ''}>开一包</button>` : `
-                <button type="button" class="primary" data-action="single" ${tearing || storageProblem ? 'disabled' : ''}>开一包</button>
-                ${pack.id === 'base' ? `<button type="button" class="secondary" data-action="ten" ${tearing || storageProblem ? 'disabled' : ''}>开十包</button>` :
-                  stock(pack.id) >= 2 ? `<button type="button" class="secondary" data-action="both" ${tearing || storageProblem ? 'disabled' : ''}>开两包</button>` : ''}`}
+              ${batchReady ? `<button type="button" class="primary" data-action="ten" ${storageProblem ? 'disabled' : ''}>撕开十包</button>
+                <button type="button" class="secondary" data-action="single" ${storageProblem ? 'disabled' : ''}>开一包</button>` : `
+                <button type="button" class="primary" data-action="single" ${storageProblem ? 'disabled' : ''}>开一包</button>
+                ${pack.id === 'base' ? `<button type="button" class="secondary" data-action="ten" ${storageProblem ? 'disabled' : ''}>开十包</button>` :
+                  stock(pack.id) >= 2 ? `<button type="button" class="secondary" data-action="both" ${storageProblem ? 'disabled' : ''}>开两包</button>` : ''}`}
             </div>
-            <div class="pack-links"><button type="button" class="text-button rotate-pack" data-action="rotate-pack" aria-pressed="${packTurned}" ${tearing ? 'disabled' : ''}>旋转卡包</button><button type="button" class="text-button" data-action="odds">抽卡概率</button>${!tearing && pack.id !== 'base' ? `<span>余 ${stock(pack.id)} 包</span>` : ''}</div>
+            <div class="pack-links"><button type="button" class="text-button rotate-pack" data-action="rotate-pack" aria-pressed="${packTurned}">旋转卡包</button><button type="button" class="text-button" data-action="odds">抽卡概率</button>${pack.id !== 'base' ? `<span>余 ${stock(pack.id)} 包</span>` : ''}</div>
           </div>
         </section>`;
     }
     const result = receipt.results[index];
-    const revealed = phase === 'revealed' || phase === 'revealing';
-    const frozen = phase === 'revealing' ? ' disabled' : '';
+    const launching = phase === 'launching';
     const multiple = receipt.results.length > 1;
-    const rare = ['SSR', 'UR'].includes(result.card.rarity) && revealed;
+    const rare = ['SSR', 'UR'].includes(result.card.rarity);
     const status = result.copies === 1 ? '新卡' : `已收录 ×${result.copies}`;
-    const front = cardTile(result.card, catalog, status);
-    const card = phase === 'revealing'
-      ? `<div class="turn-back card-back" inert>${back}</div><div class="turn-front" inert>${front}</div>`
-      : revealed ? front : `<button class="card-back" type="button" data-action="flip" aria-label="翻开第 ${index + 1} 张卡">${back}</button>`;
     return `<section class="opening-layout" aria-label="开包结果">
-        <div class="stage reveal-stage ${phase === 'revealing' ? 'is-revealing' : ''} ${rare ? 'rare-reveal' : ''}" data-reveal-tier="${esc(result.card.rarity)}" ${common}>
-          ${rare && phase === 'revealing' ? '<div class="rarity-effect" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' : ''}
-          <div class="reveal-card">${card}</div>
+        <div class="stage reveal-stage${launching ? ' is-launching' : ''}" data-reveal-tier="${esc(result.card.rarity)}"${launching ? ` data-launch="${launchKind}" aria-busy="true"` : ''} ${common}>
+          ${launching ? `<div class="stage-pack" aria-hidden="true">${packArt(catalog, pack, { amount: index === 0 ? receipt.results.length : 1 })}
+            ${launchKind === 'packet' ? '<span class="rip-trace"></span><span class="foil-flecks"><i></i><i></i><i></i><i></i><i></i></span>' : ''}
+          </div>` : ''}
+          ${rare && launching ? '<div class="rarity-effect" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' : ''}
+          <div class="launch-window"><div class="reveal-card"><div class="card-turn">
+            <div class="turn-back card-back" aria-hidden="true"><span>✦</span><b>赛场卡册</b><small>KPL SEASON SERIES</small></div>
+            <div class="turn-front"${launching ? ' inert' : ''}>${cardTile(result.card, catalog, status)}</div>
+          </div></div></div>
         </div>
-        <div class="opening-panel">
+        <div class="opening-panel"${launching ? ' inert' : ''}>
           ${multiple ? `<p class="pack-progress">${index + 1} / ${receipt.results.length}</p>` : ''}
           <div class="opening-actions">
-            ${!revealed ? '<button type="button" class="primary" data-action="flip">翻开卡片 <span aria-hidden="true">↗</span></button>' :
-              multiple ? `<button type="button" class="primary" data-action="next"${frozen}>${index + 1 < receipt.results.length ? '下一张' : '查看本次结果'} <span aria-hidden="true">→</span></button>` :
-                `<button type="button" class="primary" data-action="prepare-one"${frozen}>再开一包 <span aria-hidden="true">↗</span></button>`}
-            ${multiple ? `<button type="button" class="secondary" data-action="skip"${frozen}>全部翻开</button>` : ''}
+            ${multiple ? `<button type="button" class="primary" data-action="next">${index + 1 < receipt.results.length ? '下一张' : '查看本次结果'} <span aria-hidden="true">→</span></button>` :
+                '<button type="button" class="primary" data-action="prepare-one">再开一包 <span aria-hidden="true">↗</span></button>'}
+            ${multiple ? '<button type="button" class="secondary" data-action="skip">全部揭晓</button>' : ''}
           </div>
         </div>
       </section>`;
@@ -302,7 +295,6 @@ function start(catalog) {
     tearFrame = 0;
     tearProgress = 0;
     drag = null;
-    touchFlip = null;
     market = marketStatus(save, catalog);
     clearTimeout(marketTimer);
     marketTimer = setTimeout(() => {
@@ -440,18 +432,27 @@ function start(catalog) {
     tearFrame = requestAnimationFrame(settle);
   }
 
-  function startOpening(from) {
-    const stage = main.querySelector('.is-tearing');
-    if (!stage || reduced()) return;
+  function startOpening(stage, from) {
     const first = tearPose(from);
     const last = tearPose(1);
-    stage.style.setProperty('--tear-from', from);
     stage.style.setProperty('--tear-angle', first.angle);
     stage.style.setProperty('--seal-pose', first.lift);
     stage.style.setProperty('--seal-start', first.seal);
     stage.style.setProperty('--seal-end', last.seal);
     stage.style.setProperty('--mouth-start', first.mouth);
     stage.style.setProperty('--mouth-end', last.mouth);
+    const mouth = stage.querySelector('.packet-mouth').getBoundingClientRect();
+    const bounds = stage.getBoundingClientRect();
+    const card = stage.querySelector('.reveal-card');
+    const openingX = mouth.left + mouth.width / 2 - bounds.left;
+    const openingY = mouth.top + mouth.height * .52 - bounds.top;
+    const scale = Math.max(.37, Math.min(.53, (openingY - 2) / card.offsetHeight));
+    stage.style.setProperty('--mouth-x', `${openingX}px`);
+    stage.style.setProperty('--mouth-y', `${openingY}px`);
+    card.style.setProperty('--launch-x', `${openingX - card.offsetLeft}px`);
+    card.style.setProperty('--launch-y', `${openingY - card.offsetTop}px`);
+    card.style.setProperty('--extract-scale', scale);
+    stage.classList.add('play-launch');
   }
 
   function prepareCard(card) {
@@ -486,16 +487,7 @@ function start(catalog) {
       reload(next);
       receipt = completed;
       index = 0;
-      prepareCard(receipt.results[0].card);
-      phase = 'tearing';
-      render();
-      startOpening(from);
-      await waitAnimation('.is-tearing .emerging-deck', 980);
-      phase = 'sealed-card';
-      if (externalChange) synchronize();
-      render();
-      if (keyboard) focus('.card-back');
-      announcer.textContent = `已开启 ${count} 包。${level() > beforeLevel ? '升至 ' + level() + ' 级。' : ''}`;
+      await launchCard('packet', keyboard, from, count, beforeLevel);
     } catch (error) {
       const packet = main.querySelector('button.packet.under-tension');
       if (packet) relaxTear(packet);
@@ -505,21 +497,51 @@ function start(catalog) {
     } finally { busy = false; }
   }
 
-  async function flip(keyboard = false) {
-    if (busy || phase !== 'sealed-card') return;
-    busy = true;
+  async function launchCard(kind, keyboard, from = 1, opened = 0, beforeLevel = level()) {
     const { card, copies } = receipt.results[index];
+    prepareCard(card);
     if (receipt.results[index + 1]) prepareCard(receipt.results[index + 1].card);
-    sound(card.rarity === 'UR' ? 'ultra' : card.rarity === 'SSR' ? 'rare' : 'flip');
-    phase = 'revealing';
+    const cue = card.rarity === 'UR' ? 'ultra' : card.rarity === 'SSR' ? 'rare' : 'flip';
+    launchKind = kind;
+    phase = reduced() || page !== 'open' ? 'revealed' : 'launching';
     render();
-    await waitAnimation('.is-revealing .reveal-card', 385);
+    const stage = main.querySelector('.is-launching');
+    if (stage) {
+      startOpening(stage, from);
+      const cueTimer = setTimeout(() => { if (stage.isConnected) sound(cue); }, 390);
+      await waitAnimation('.play-launch .reveal-card');
+      clearTimeout(cueTimer);
+    } else if (page === 'open') sound(cue);
     phase = 'revealed';
-    busy = false;
-    if (externalChange) synchronize();
-    render();
-    if (keyboard) focus('.reveal-card .card-tile');
-    announcer.textContent = `${card.name}，${card.rarity}，${copies === 1 ? '新卡' : '已收录 ' + copies + ' 张'}`;
+    if (externalChange) { synchronize(); render(); }
+    else if (page === 'open') {
+      // The front that lands is the same element that left the wrapper.
+      const current = main.querySelector('.is-launching');
+      current?.classList.remove('is-launching', 'play-launch');
+      current?.removeAttribute('aria-busy');
+      current?.removeAttribute('data-launch');
+      current?.querySelector('.stage-pack')?.remove();
+      current?.querySelector('.rarity-effect')?.remove();
+      current?.querySelector('.turn-front')?.removeAttribute('inert');
+      main.querySelector('.opening-panel')?.removeAttribute('inert');
+    }
+    if (keyboard && page === 'open') focus('.reveal-card .card-tile');
+    const gained = opened ? `已开启 ${opened} 包。${level() > beforeLevel ? '升至 ' + level() + ' 级。' : ''}` : '';
+    announcer.textContent = `${gained}${card.name}，${card.rarity}，${copies === 1 ? '新卡' : '已收录 ' + copies + ' 张'}`;
+  }
+
+  async function nextCard(keyboard) {
+    if (busy || phase !== 'revealed') return;
+    if (index + 1 === receipt.results.length) {
+      phase = 'summary';
+      render();
+      if (keyboard) focus('.result-controls button');
+      return;
+    }
+    busy = true;
+    index++;
+    try { await launchCard('opened', keyboard); }
+    finally { busy = false; }
   }
 
   async function choosePack(id) {
@@ -590,19 +612,7 @@ function start(catalog) {
       case 'prepare-ten': prepareNext(10, keyboard); break;
       case 'ten': void open(10, keyboard); break;
       case 'both': void open(2, keyboard); break;
-      case 'flip': void flip(keyboard); break;
-      case 'next':
-        if (busy) break;
-        sound('next');
-        if (index + 1 === receipt.results.length) { phase = 'summary'; render(); focus('.result-controls button'); }
-        else {
-          index++;
-          phase = 'sealed-card';
-          render();
-          if (!reduced()) main.querySelector('.reveal-card')?.classList.add('next-card');
-          if (keyboard) focus('.card-back');
-        }
-        break;
+      case 'next': void nextCard(keyboard); break;
       case 'skip': if (!busy) { sound('flip'); phase = 'summary'; render(); focus('.result-controls button'); } break;
       case 'choose': void choosePack(control.dataset.id); break;
       case 'claim': void claim(control.dataset.id); break;
@@ -634,13 +644,12 @@ function start(catalog) {
       main.focus();
       return;
     }
-    if (suppressFlipClick && event.detail && event.target.closest('.reveal-card')) {
-      suppressFlipClick = false;
+    if (suppressPacketClick && event.detail && event.target.closest('.packet, .reveal-card')) {
+      suppressPacketClick = false;
       return;
     }
     const control = event.target.closest('[data-action]');
     if (control?.matches('.packet') && event.detail) {
-      if (suppressPacketClick) { suppressPacketClick = false; return; }
       if (!atSeal(control, event.clientY)) {
         if (!busy) setPackAngle(packAngle + (packTurned ? -180 : 180));
         return;
@@ -697,15 +706,9 @@ function start(catalog) {
     }
   });
   main.addEventListener('pointerdown', event => {
-    suppressFlipClick = false;
-    const back = event.target.closest('button.card-back');
-    if (back && event.pointerType === 'touch' && event.isPrimary) {
-      touchFlip = { id: event.pointerId, x: event.clientX, y: event.clientY, button: back };
-      return;
-    }
+    suppressPacketClick = false;
     const packet = event.target.closest('button.packet');
     if (!packet || event.button !== 0 || !event.isPrimary || busy || drag) return;
-    suppressPacketClick = false;
     cancelAnimationFrame(tearFrame);
     tearFrame = 0;
     const mode = atSeal(packet, event.clientY) ? 'tear' : 'rotate';
@@ -749,16 +752,6 @@ function start(catalog) {
     tearFrame = requestAnimationFrame(() => { tearFrame = 0; paintTear(packet, clampProgress(base + dx / travel)); });
   });
   main.addEventListener('pointerup', event => {
-    if (touchFlip?.id === event.pointerId) {
-      const { x, y, button } = touchFlip;
-      touchFlip = null;
-      if (button.contains(event.target) && Math.hypot(event.clientX - x, event.clientY - y) < 12) {
-        // A reduced-motion flip immediately swaps the button under this touch.
-        suppressFlipClick = true;
-        void flip();
-      }
-      return;
-    }
     if (drag?.id !== event.pointerId) return;
     const { packet, startX, startY, mode } = drag;
     drag = null;
@@ -780,7 +773,6 @@ function start(catalog) {
     setPackAngle(packAngle + offset);
   }
   function cancelGrip(event) {
-    if (touchFlip?.id === event.pointerId) touchFlip = null;
     if (drag?.id === event.pointerId) {
       const { packet, mode } = drag;
       drag = null;

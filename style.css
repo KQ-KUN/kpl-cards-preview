@@ -52,7 +52,6 @@ progress::-moz-progress-bar { background: var(--accent); }
 
 .opening-layout { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; width: min(100%, 690px); margin-inline: auto; }
 .stage {
-  --rip-duration: calc(980ms - 110ms * var(--tear-from, 0));
   position: relative;
   isolation: isolate;
   display: grid;
@@ -65,12 +64,10 @@ progress::-moz-progress-bar { background: var(--accent); }
 }
 .stage::before { content: ""; position: absolute; inset: 0 7%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse, var(--stage), transparent 65%); opacity: .62; }
 .stage-pack { position: relative; z-index: 1; transform: rotate(-7deg); }
-.is-tearing .stage-pack { animation: square-pack var(--rip-duration) var(--ease-out) both; }
 .stage-pack::after { position: absolute; z-index: -1; inset: auto 10% -12px; height: 18px; content: ""; border-radius: 50%; background: #37433c33; filter: blur(12px); }
-.is-tearing .stage-pack::after { animation: fade-pack-shadow var(--rip-duration) linear both; }
 .stage-hint { position: absolute; bottom: 5px; color: #4d6056; padding: 4px 7px; font-size: 14px; }
 .opening-panel { display: grid; justify-items: center; gap: 5px; width: min(100%, 340px); margin-top: 9px; }
-.opening-panel.during-tear { visibility: hidden; }
+.opening-panel[inert] { visibility: hidden; }
 .pack-progress { text-align: center; }
 .opening-panel p { color: var(--muted); font-size: 15px; line-height: 1.5; }
 .opening-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
@@ -138,66 +135,59 @@ progress::-moz-progress-bar { background: var(--accent); }
 .packet-seal::before { inset: 4px 0 0; height: auto; border-top: 0; }
 .packet-mouth { position: absolute; inset: 11px 0 auto; height: 35px; clip-path: inset(0 100% 0 0); background: linear-gradient(#f9f3df 10%, #828f7c 30%, #2e514d 58%, #d0ddc4 75%, #fff8d8 81%); }
 .packet-crease { position: absolute; inset: 14px 0 0; background: repeating-linear-gradient(112deg, transparent 0 10px, #faf7da99 10px 12px); opacity: 0; }
-.under-tension .packet-crease, .is-tearing .packet-crease { opacity: .9; }
-.is-tearing .packet-seal { animation: tear-seal var(--rip-duration) linear both; }
-.is-tearing .packet-body { animation: tear-body var(--rip-duration) linear both; }
-.is-tearing .packet-mouth { animation: tear-body var(--rip-duration) linear both, open-mouth var(--rip-duration) var(--ease-out) both; }
-.emerging-deck, .reveal-card { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(53%, 218px); }
-.emerging-deck { z-index: 0; animation: lift-card var(--rip-duration) linear both; }
-.emerging-deck.stacked::before, .emerging-deck.stacked::after { position: absolute; z-index: -1; content: ""; inset: 0; background: var(--accent); border: 4px double #d6b276; animation: deck-fan var(--rip-duration) var(--ease-out) both; }
-.emerging-deck.stacked::before { --fan-x: -18px; --fan-r: -11deg; }
-.emerging-deck.stacked::after { --fan-x: 17px; --fan-r: 10deg; }
-.rip-trace { position: absolute; pointer-events: none; z-index: 2; left: 1px; right: 1px; top: 24px; height: 3px; transform-origin: left; background: #fff3be; box-shadow: 0 0 7px #d9ac5c; animation: rip-trace var(--rip-duration) linear both; }
+.under-tension .packet-crease, .play-launch .packet-crease { opacity: .9; }
+.reveal-stage { --launch-duration: 960ms; }
+.is-launching .stage-pack { transform: none; }
+.play-launch .stage-pack { animation: drop-wrapper var(--launch-duration) both; }
+.play-launch[data-launch="packet"] .packet { animation: square-pack var(--launch-duration) var(--ease-out) both; }
+.play-launch[data-launch="packet"] .packet-seal { animation: tear-seal var(--launch-duration) linear both; }
+.play-launch[data-launch="packet"] .packet-mouth { animation: open-mouth var(--launch-duration) var(--ease-out) both; }
+.play-launch[data-launch="opened"] .stage-pack { animation-name: drop-open-wrapper; }
+[data-launch="opened"] .packet-seal { visibility: hidden; }
+[data-launch="opened"] .packet-mouth { clip-path: var(--mouth-end); }
+.rip-trace { position: absolute; pointer-events: none; z-index: 2; left: 1px; right: 1px; top: 24px; height: 3px; transform-origin: left; background: #fff3be; box-shadow: 0 0 7px #d9ac5c; opacity: 0; }
+.play-launch .rip-trace { animation: rip-trace var(--launch-duration) linear both; }
 .foil-flecks { inset: 23px 6px auto; position: absolute; z-index: 3; pointer-events: none; }
-.foil-flecks i { position: absolute; left: var(--left); width: 5px; height: 3px; background: #d3a45c; opacity: 0; animation: fling-foil var(--rip-duration) var(--ease-out) both; }
+.foil-flecks i { position: absolute; left: var(--left); width: 5px; height: 3px; background: #d3a45c; opacity: 0; }
+.play-launch .foil-flecks i { animation: fling-foil var(--launch-duration) var(--ease-out) both; }
 .foil-flecks i:nth-child(1) { --left: 12%; --x: -25px; --y: -37px; --spin: -38deg; }
 .foil-flecks i:nth-child(2) { --left: 32%; --x: -10px; --y: -61px; --spin: 88deg; }
 .foil-flecks i:nth-child(3) { --left: 52%; --x: 12px; --y: -45px; --spin: -29deg; }
 .foil-flecks i:nth-child(4) { --left: 70%; --x: 29px; --y: -26px; --spin: 70deg; }
 .foil-flecks i:nth-child(5) { --left: 91%; --x: 37px; --y: -52px; --spin: -50deg; }
-.opening-rare::after { content: ""; position: absolute; z-index: -1; inset: 4% 11% 5%; pointer-events: none; background: radial-gradient(ellipse, #efd59a 0, #fcf2d1 41%, transparent 62%); animation: warm-pulse var(--rip-duration) ease-out both; }
 @keyframes square-pack {
   from { transform: rotate(var(--tear-angle, -7deg)); }
-  37%, to { transform: rotate(0); }
+  18%, to { transform: rotate(0); }
 }
 @keyframes tear-seal {
   from { transform: var(--seal-pose); clip-path: var(--seal-start); }
-  29% { transform: translate(12px, -14px) rotate(8deg); clip-path: var(--seal-end); }
-  51% { opacity: 1; transform: translate(54px, -39px) rotate(22deg); }
-  86%, to { opacity: 0; transform: translate(141px, -74px) rotate(42deg); clip-path: var(--seal-end); }
+  16% { transform: translate(15px, -17px) rotate(9deg); clip-path: var(--seal-end); }
+  32% { opacity: 1; transform: translate(62px, -38px) rotate(24deg); }
+  55%, to { opacity: 0; transform: translate(125px, -59px) rotate(38deg); clip-path: var(--seal-end); }
 }
 @keyframes open-mouth {
   from { clip-path: var(--mouth-start); }
-  34%, to { clip-path: var(--mouth-end); }
+  16%, to { clip-path: var(--mouth-end); }
 }
-@keyframes tear-body {
-  from { transform: translateY(0) rotate(0) scale(1); }
-  32% { opacity: 1; transform: translateY(7px) rotate(-1deg) scale(1); animation-timing-function: var(--ease-out); }
-  78%, to { opacity: 0; transform: translateY(110px) rotate(-9deg) scale(.94); }
+@keyframes drop-wrapper {
+  0%, 37% { opacity: 1; transform: none; }
+  66%, to { opacity: 0; transform: translateY(90px) rotate(-7deg) scale(.94); }
 }
-@keyframes fade-pack-shadow { 0%, 35% { opacity: 1; } 82%, to { opacity: 0; } }
-@keyframes lift-card {
-  0%, 15% { opacity: 0; transform: translateY(25%) rotate(-3deg) scale(.95); }
-  37% { opacity: 1; transform: translateY(-4%) rotate(-2deg) scale(.98); animation-timing-function: var(--ease-out); }
-  65% { opacity: 1; transform: translateY(-12%) rotate(-1deg) scale(1); animation-timing-function: var(--ease-out); }
-  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+@keyframes drop-open-wrapper {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
+  16%, 37% { opacity: 1; transform: none; }
+  66%, to { opacity: 0; transform: translateY(90px) rotate(-7deg) scale(.94); }
 }
 @keyframes rip-trace {
   0%, 7% { opacity: 0; transform: scaleX(.04); }
-  21% { opacity: 1; transform: scaleX(.56); }
-  32% { opacity: 1; transform: scaleX(1); }
-  54%, 100% { opacity: 0; transform: scaleX(1); }
+  13% { opacity: 1; transform: scaleX(.56); }
+  18% { opacity: 1; transform: scaleX(1); }
+  34%, to { opacity: 0; transform: scaleX(1); }
 }
 @keyframes fling-foil {
-  0%, 28% { opacity: 0; transform: translate(0,0); }
-  34% { opacity: .9; }
-  63%, 100% { opacity: 0; transform: translate(var(--x),var(--y)) rotate(var(--spin)); }
-}
-@keyframes warm-pulse { 0%, 23% { opacity: 0; } 47% { opacity: .75; } 100% { opacity: 0; } }
-@keyframes deck-fan {
-  0%, 40% { opacity: 0; transform: none; }
-  67% { opacity: 1; transform: translateX(var(--fan-x)) rotate(var(--fan-r)); }
-  94%, 100% { opacity: 0; transform: none; }
+  0%, 14% { opacity: 0; transform: translate(0,0); }
+  21% { opacity: .9; }
+  49%, to { opacity: 0; transform: translate(var(--x),var(--y)) rotate(var(--spin)); }
 }
 
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid #ded9ce; }
@@ -248,24 +238,62 @@ progress::-moz-progress-bar { background: var(--accent); }
 .card-back span { font-size: 70px; line-height: 1.05; color: #efce8f; }
 .card-back b { font: 700 25px var(--serif); }
 .card-back small { font-size: 10px; letter-spacing: .15em; }
-.reveal-stage { perspective: 1000px; }
-.turn-back { position: absolute; z-index: 1; inset: 0; backface-visibility: hidden; }
-.turn-front { transform: rotateY(180deg); backface-visibility: hidden; }
-.is-revealing .reveal-card { transform-style: preserve-3d; }
-.is-revealing .reveal-card { animation: card-turn 320ms cubic-bezier(.38, .08, .24, 1) both; }
-.is-revealing.rare-reveal .reveal-card { animation-duration: 385ms; }
-.is-revealing[data-reveal-tier="UR"] .reveal-card { animation-duration: 400ms; }
-.rarity-effect { --glint: #7197a5; --glow: #bddbe2; position: absolute; inset: 14% 9%; pointer-events: none; background: radial-gradient(ellipse, var(--glow), transparent 66%); animation: rare-flare 360ms 32ms var(--ease-out) both; }
-[data-reveal-tier="UR"] .rarity-effect { --glint: #aa6d25; --glow: #f2d184; }
-.rarity-effect i { position: absolute; inset: 20% 18% auto auto; width: 15px; height: 15px; background: var(--glint); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
-.rarity-effect i:nth-child(2) { inset: auto auto 26% 16%; width: 12px; height: 12px; }
-.reveal-card.next-card .card-back { animation: next-card 145ms var(--ease-out) both; }
-@keyframes card-turn {
-  from { transform: rotateY(0); }
+.launch-window { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.reveal-card { position: absolute; left: 50%; top: 60%; translate: -50% -50%; width: min(65%, 290px); perspective: 780px; pointer-events: auto; }
+.is-launching .reveal-card { pointer-events: none; }
+.is-launching:not(.play-launch) .launch-window { visibility: hidden; }
+.card-turn { position: relative; transform-style: preserve-3d; transform: rotateY(-180deg); }
+.turn-back, .turn-front { backface-visibility: hidden; }
+.turn-back { position: absolute; inset: 0; box-shadow: 0 8px 17px #1b42333b; }
+.turn-front { transform: rotateY(180deg); }
+.is-launching .card-turn::before {
+  position: absolute; content: ""; inset: 2px auto 2px 0; width: 3px;
+  transform: rotateY(90deg); transform-origin: left; background: #dcc999;
+}
+.play-launch .launch-window { animation: clear-wrapper var(--launch-duration) linear both; }
+.play-launch .reveal-card { animation: launch-card var(--launch-duration) linear both; }
+.play-launch .card-turn { animation: turn-in-flight var(--launch-duration) linear both; }
+.play-launch .rarity-effect { animation: rare-flare var(--launch-duration) linear both; }
+@keyframes clear-wrapper {
+  0%, 36% { clip-path: inset(-30px -20px calc(100% - var(--mouth-y)) -20px); }
+  51%, to { clip-path: inset(-30px -20px -30px -20px); }
+}
+@keyframes launch-card {
+  0%, 17% {
+    visibility: hidden;
+    transform: translate(var(--launch-x), calc(var(--launch-y) + 50% * var(--extract-scale))) scale(var(--extract-scale));
+  }
+  17.1% {
+    visibility: visible;
+    transform: translate(var(--launch-x), calc(var(--launch-y) + 50% * var(--extract-scale))) scale(var(--extract-scale));
+    animation-timing-function: var(--ease-out);
+  }
+  38% {
+    transform: translate(calc(var(--launch-x) + 7px), calc(var(--launch-y) - 50% * var(--extract-scale) - 1px)) scale(var(--extract-scale));
+    animation-timing-function: cubic-bezier(.44,.02,.59,1);
+  }
+  76% { transform: translate(-2px, 8px) rotateZ(-1deg) scale(1.024); animation-timing-function: var(--ease-out); }
+  89% { transform: translate(0, -4px) rotateZ(.5deg) scale(.992); animation-timing-function: var(--ease-out); }
+  to { transform: none; }
+}
+@keyframes turn-in-flight {
+  0%, 29% { transform: rotateY(0); animation-timing-function: cubic-bezier(.43,.06,.19,1); }
+  73% { transform: rotateY(-183deg); animation-timing-function: var(--ease-out); }
   to { transform: rotateY(-180deg); }
 }
-@keyframes rare-flare { 0%, 18% { opacity: 0; scale: .92; } 55% { opacity: .78; } 100% { opacity: 0; scale: 1.06; } }
-@keyframes next-card { from { opacity: .52; transform: translateX(9%) scale(.98); } to { opacity: 1; transform: none; } }
+.rarity-effect {
+  --glint: #c49141; position: absolute; z-index: 1; width: min(85%, 470px); height: 54%; left: var(--mouth-x, 50%); top: var(--mouth-y, 28%);
+  translate: -50% -44%; opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse, #ffe49b 0%, #f2c97d9c 36%, transparent 69%);
+}
+.rarity-effect i { position: absolute; inset: 20% 18% auto auto; width: 15px; height: 15px; background: var(--glint); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.rarity-effect i:nth-child(2) { inset: auto auto 26% 16%; width: 12px; height: 12px; }
+@keyframes rare-flare {
+  0%, 21% { opacity: 0; transform: scale(.48); }
+  41% { opacity: .9; transform: translateY(-15%) scale(1.05); animation-timing-function: var(--ease-out); }
+  68% { opacity: .68; transform: translateY(11%) scale(1.18); }
+  to { opacity: 0; transform: translateY(24%) scale(1.27); }
+}
 
 .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 14px; margin-bottom: 24px; }
 .filters label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
@@ -502,7 +530,6 @@ body[data-page="open"] main:has(.opening-layout) { padding: 0; }
 .opening-layout { --hero-height: clamp(390px, 60dvh, 555px); }
 .opening-layout .stage { min-height: var(--hero-height); padding: 22px 12px 46px; }
 .pack-home .stage { overflow: visible; }
-.opening-layout :is(.emerging-deck, .reveal-card) { width: min(65%, 290px); }
 .pack-home .stage::before {
   inset: 7% 0 8%;
   background: radial-gradient(ellipse at 51% 45%, #fffef3 6%, color-mix(in srgb, var(--stage), #ffffff 30%) 39%, transparent 72%);
@@ -512,8 +539,8 @@ body[data-page="open"] main:has(.opening-layout) { padding: 0; }
   background: repeating-radial-gradient(ellipse at center, transparent 0 27px, #ffffff68 28px 29px, transparent 30px 54px);
   opacity: .68; mask-image: radial-gradient(ellipse, #0000, #000 38%, #0000 73%); pointer-events: none;
 }
-.pack-home .packet:not(.mini) { --packet-w: clamp(175px, 56vw, 251px); --packet-h: calc(var(--packet-w) * 1.39); }
-.pack-home .packet-border img { width: 53%; height: auto; aspect-ratio: 1; }
+:is(.pack-home, .reveal-stage) .packet:not(.mini) { --packet-w: clamp(175px, 56vw, 251px); --packet-h: calc(var(--packet-w) * 1.39); }
+:is(.pack-home, .reveal-stage) .packet-border img { width: 53%; height: auto; aspect-ratio: 1; }
 .pack-home .stage-hint { bottom: 9px; font-size: 12px; letter-spacing: .045em; color: #485d50; }
 .is-idle .packet::before, .is-idle .packet::after {
   content: ""; position: absolute; inset-block: 7px 3px; width: 6px; border-radius: 1px;
@@ -645,19 +672,17 @@ body[data-page="album"] main { width: min(1090px, 100% - 32px); }
 }
 .card-back { background: radial-gradient(ellipse, #2f8266, #164a3b 73%); border-radius: 7px; }
 .card-back b { font-family: var(--sans); }
-.is-revealing .reveal-card { animation-duration: 430ms; }
-.is-revealing.rare-reveal .reveal-card { animation-duration: 560ms; }
-.is-revealing[data-reveal-tier="UR"] .reveal-card { animation-duration: 710ms; }
 .reveal-stage[data-reveal-tier="UR"] .rarity-effect {
-  background: radial-gradient(ellipse, #fff4c6 0 17%, transparent 63%), conic-gradient(from 10deg, #c1edca4c, #f9d79583, #d1adff62, #a6dbff78, #c1edca4c);
-  mask-image: radial-gradient(ellipse, #000 26%, #0000 72%); animation-duration: 680ms;
+  --glint: #ad7fcb;
+  background: radial-gradient(ellipse, #fff8cd 0 17%, transparent 63%), conic-gradient(from 10deg, #a9eab685, #f9cd758f, #d1adff9c, #a6dbff8a, #a9eab685);
+  mask-image: radial-gradient(ellipse, #000 26%, #0000 72%);
 }
-.reveal-stage[data-reveal-tier="SSR"] .rarity-effect { animation-duration: 540ms; }
+.reveal-stage[data-reveal-tier="UR"] .rarity-effect i:nth-child(even) { --glint: #6eaab9; }
 .rarity-effect i:nth-child(3) { inset: 31% auto auto 12%; width: 11px; height: 11px; }
 .rarity-effect i:nth-child(4) { inset: auto 14% 28% auto; width: 18px; height: 18px; }
 @media (max-width: 560px) and (max-height: 740px) {
   .opening-layout { --hero-height: clamp(300px, 55dvh, 398px); }
-  .pack-home .packet:not(.mini) { --packet-w: clamp(153px, 48vw, 219px); }
+  :is(.pack-home, .reveal-stage) .packet:not(.mini) { --packet-w: clamp(153px, 48vw, 219px); }
 }
 
 /* The showcase is its own full-screen route, with the previous game view left in place. */
